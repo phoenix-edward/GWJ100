@@ -9,13 +9,17 @@ const POLYGON_SCALE: float = 1.02
 var build_polygon: bool = false
 @export_range(1,5)
 var polygon_definition: float = 3
+@export_range(0,1)
+var destruction_threshold: float = .1
 @export
 var breakable_name: StringName
 @export
 var liftable: bool
 @export_range(0, 1000)
-var cost: int = 20
+var total_value: int = 20
 
+
+var _max_size: float
 
 @onready 
 var polygon_collision: CollisionPolygon2D = $PolygonCollision
@@ -24,6 +28,16 @@ var polygon_mask: Polygon2D = $PolygonMask
 @onready
 var sprite: Sprite2D = $Sprite2D
 
+
+var current_value: int:
+	get:
+		return round(total_value * (get_polygon_area(polygon_collision.polygon)/_max_size))
+
+
+func  _ready() -> void:
+	_max_size = get_polygon_area(polygon_collision.polygon)
+
+
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		if build_polygon:
@@ -31,25 +45,63 @@ func _process(_delta: float) -> void:
 			populate_collision_shape()
 
 
+func get_polygon_area(points: PackedVector2Array) -> float:
+	var n := points.size()
+	if n < 3:
+		return 0.0
+	
+	var area := 0.0
+	for i in range(n):
+		var curr := points[i]
+		var next := points[(i + 1) % n]
+		area += curr.cross(next)
+	
+	return abs(area) * 0.5
+
+
 func subtract_polgon(polygon: PackedVector2Array) -> void:
 	var rotated_polygon := PackedVector2Array()
+	var start_value: int = current_value
+	var end_value: int = 0
 	
 	for point in polygon_collision.polygon:
 		var new_point: Vector2 = point.rotated(rotation)
 		rotated_polygon.append(new_point)
+	var polygons: Array = Geometry2D.clip_polygons(rotated_polygon, polygon)
 	
-	var polygon_nullable : Variant = Geometry2D.clip_polygons(rotated_polygon, polygon).front()
-	if not polygon_nullable:
-		return
+	if not polygons.is_empty():
+		var polygon_nullable : Variant = polygons.pop_front()
+		var polygon_area: float = get_polygon_area(polygon_nullable)
+		assign_polygon(polygon_nullable)
+		end_value += round(total_value * (polygon_area/_max_size))
+		
+		if not polygons.is_empty():
+			for new_polygon in polygons:
+				var new_breakable: Breakable = duplicate()
+				end_value += round(total_value * (get_polygon_area(new_polygon)/_max_size))
+				get_parent().add_child(new_breakable)
+				new_breakable.assign_polygon(new_polygon)
+
+		var earned_value = start_value - end_value
+		GameState.current_cash += earned_value
+	else:
+		destroy()
 	
+
+
+func assign_polygon(polygon: PackedVector2Array) -> void:
 	var poly := PackedVector2Array()
 	
-	for point in polygon_nullable:
+	for point in polygon:
 		var new_point: Vector2 = point.rotated(-rotation)
 		poly.append(new_point)
 	
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
+	var c_a = get_polygon_area(polygon_collision.polygon)
+	if get_polygon_area(polygon_collision.polygon)/_max_size <= destruction_threshold:
+		destroy()
+		return
 
 
 func populate_collision_shape() -> void:
@@ -83,9 +135,11 @@ func populate_collision_shape() -> void:
 	polygon_mask.polygon = polygon_collision.polygon
 
 
-func destroy(force: Vector2, ) -> void:
-	pass
+func destroy() -> void:
+	GameState.current_cash += current_value
+	# disintegrate animation
+	queue_free()
 	
-	
+
 func _draw() -> void:
 	pass

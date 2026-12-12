@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://0j3eegy6x8tg"]
 
 [ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://node/breakable/breakable.gd" id="1_7gtnn"]
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://node/breakable/_material/breakable.gdshader" id="1_xtmdh"]
 [ext_resource type="Texture2D" uid="uid://c81p5yn3o6meo" path="res://scene/game/level/_sprite/test_breakable.png" id="2_i5ekg"]
 [ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="2_vx6a1"]
 [ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/player.gd" id="3_76tt0"]
 [ext_resource type="Script" uid="uid://co8lbxinh810n" path="res://node/breakable/breaker.gd" id="4_48l0d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
+shader = ExtResource("1_xtmdh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y7cf5"]
+resource_local_to_scene = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48l0d"]
 size = Vector2(1579, 252)
@@ -14,20 +21,24 @@ radius = 61.0
 height = 130.0
 
 [node name="BossOffice" type="Node2D" unique_id=315354771]
+visibility_layer = 3
 
 [node name="Breakable" type="RigidBody2D" parent="." unique_id=909246206]
+visibility_layer = 3
+material = SubResource("ShaderMaterial_3tlyc")
 position = Vector2(43, -34)
+mass = 21.063
 gravity_scale = 0.194
 script = ExtResource("1_7gtnn")
-polygon_definition = 1.0
-cost = 0
+total_value = 26
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="Breakable" unique_id=1650586093]
+material = SubResource("ShaderMaterial_y7cf5")
+use_parent_material = true
 texture = ExtResource("2_i5ekg")
 
 [node name="PolygonMask" type="Polygon2D" parent="Breakable" unique_id=373683801]
-self_modulate = Color(0, 0, 1, 0.5019608)
 visibility_layer = 2
 polygon = PackedVector2Array(-99.96, -174.42, -98.939995, -181.56, -97.92, -184.62, -96.9, -186.66, -93.84, -189.72, -91.799995, -191.76, -87.72, -193.8, -78.54, -193.8, -1.02, -176.45999, 23.46, -156.06, 65.28, -119.34, 66.299995, -118.32, 69.36, -114.24, 71.4, -111.18, 73.44, -108.119995, 92.82, 17.34, 92.82, 21.42, 89.759995, 46.92, 86.7, 52.02, 84.659996, 55.079998, 2.04, 162.18, 1.02, 163.2, -73.44, 164.22, -82.619995, 164.22, -88.74, 161.16, -92.82, 157.08, -93.84, 156.06, -94.86, 154.02, -95.88, 150.95999, -96.9, 146.88, -99.96, -114.24, -99.96, -174.42)
 
@@ -54,9 +65,21 @@ texture = ExtResource("2_vx6a1")
 shape = SubResource("CapsuleShape2D_76tt0")
 
 [node name="Breaker" type="Area2D" parent="CharacterBody2D" unique_id=810517201]
-position = Vector2(96, -3)
+monitoring = false
 script = ExtResource("4_48l0d")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Breaker" unique_id=1859559316]
-position = Vector2(-5, 0)
-polygon = PackedVector2Array(-160, 74, -156, -69, -25, -65, -29, 72)
+polygon = PackedVector2Array(-1, 28, 3, -19, 130, -19, 131, 21)
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/Breaker" unique_id=2133123374]
+offset_left = 86.0
+offset_top = -19.0
+offset_right = 126.0
+offset_bottom = 21.0
+color = Color(0.17254902, 1, 1, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=298898158]
+offset_left = -730.0
+offset_top = 131.0
+offset_right = 851.0
+offset_bottom = 387.0
