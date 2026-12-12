@@ -1,16 +1,17 @@
 class_name Breaker
-extends Node2D
+extends RayCast2D
 
 const LASER_SPEED := 200
 var firing : bool
+var laser_updated := false
 
 @onready
-var breaker_polygon: CollisionPolygon2D = $BreakerBody/BreakerArea/CollisionPolygon2D
+var breaker_polygon: CollisionShape2D = $BreakerArea/CollisionPolygon2D
 @onready
-var breaker_area: Area2D = $BreakerBody/BreakerArea
-@onready
-var breaker_body: CharacterBody2D = $BreakerBody
+var breaker_area: Area2D = $BreakerArea
 var breakables: Array[Breakable]
+@onready
+var breaker_line: Line2D = $BreakerLine
 
 func _ready() -> void:
 	breaker_area.body_entered.connect(_on_body_entered)
@@ -22,9 +23,19 @@ func _process(delta: float) -> void:
 		for breakable in breakables:
 			melt(breakable, delta)	
 	if firing:
-		breaker_body.move_and_collide(Vector2.RIGHT.rotated(rotation) * LASER_SPEED)
+		breaker_line.show()
+		target_position = Vector2.RIGHT * 10000
+		if is_colliding():
+			breaker_area.global_position = get_collision_point()
+			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(get_collision_point())]
+		else:
+			breaker_area.global_position = target_position
+			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(target_position)]
+		
 	else:
-		breaker_body.position = Vector2.ZERO
+		breaker_area.position = Vector2.ZERO
+		breaker_line.hide()
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -38,7 +49,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouse:
 		if firing:
 			var mouse_event := event as InputEventMouse
-			var mouse_position = mouse_event.global_position - get_screen_transform().origin + breaker_polygon.position
+			var mouse_position = mouse_event.global_position - get_screen_transform().origin
 			var theta: float = mouse_position.angle()
 			if theta < PI * (3/4.0) and theta > PI/4.0:
 				if theta < PI/2.0:
@@ -59,12 +70,25 @@ func _on_body_exited(body: PhysicsBody2D) -> void:
 			breakables.erase(body)
 
 
+func points_from_radius(radius: float, sides: int) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var angle_step := TAU / sides
+	
+	for i in range(sides):
+		var current_angle : float = (i * angle_step)
+		var point := Vector2.from_angle(current_angle) * radius
+		points.append(point)
+		
+	return points
+
+
 func melt(breakable: Breakable, delta: float) -> void:
 	var points := PackedVector2Array()
 	breakable.time_since_melt += delta
 	if breakable.time_since_melt >= breakable.melt_speed:
-		for point in breaker_polygon.polygon:
-			var new_point: Vector2 = breaker_area.global_position - breakable.global_position
+		var polygon = points_from_radius((breaker_polygon.shape as CircleShape2D).radius, 20)
+		for point in polygon:
+			var new_point: Vector2 = breaker_polygon.global_position - breakable.global_position
 			new_point = point.rotated(rotation) + new_point
 			points.append(new_point)
 		

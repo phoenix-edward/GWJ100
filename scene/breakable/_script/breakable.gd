@@ -4,11 +4,12 @@ extends RigidBody2D
 
 const TRANSPARENCY_THRESHOLD: float = .5
 const POLYGON_SCALE: float = 1.02
+const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
 
 @export
 var build_polygon: bool = false
 @export_range(1,5)
-var polygon_definition: float = 3
+var polygon_definition: float = 1
 @export_range(0,5)
 var melt_speed: float = .5
 @export_range(0,1)
@@ -29,7 +30,7 @@ var polygon_collision: CollisionPolygon2D = $PolygonCollision
 var polygon_mask: Polygon2D = $PolygonMask
 @onready
 var sprite: Sprite2D = $Sprite2D
-
+var mask_color: Color
 
 var current_value: int:
 	get:
@@ -37,8 +38,12 @@ var current_value: int:
 
 
 func  _ready() -> void:
-	max_size = get_polygon_area(polygon_collision.polygon)
-
+	if not Engine.is_editor_hint():
+		max_size = get_polygon_area(polygon_collision.polygon)
+		mask_color = Color(randf(), randf(), randf(), 1)
+		polygon_mask.color = mask_color
+		sprite.material = SPRITE_MATERIAL.duplicate()
+		sprite.set_instance_shader_parameter("mask_color", mask_color)
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -135,6 +140,7 @@ func populate_collision_shape() -> void:
 					var point := Vector2(x,y) - Vector2(img.get_width()/2.0, img.get_height()/2.0)
 					#scale polygons slightly
 					point *= POLYGON_SCALE
+					point += sprite.position
 					collision_points.append(point)
 	polygon_collision.polygon = Geometry2D.convex_hull(collision_points)
 	polygon_mask.polygon = polygon_collision.polygon

@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cypit8tx6ewen"]
+
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="1_wyj4g"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_wyj4g")

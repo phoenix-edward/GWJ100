@@ -1,11 +1,13 @@
 shader_type canvas_item;
+render_mode unshaded;
 
-global uniform sampler2D breakable_texture;
+global uniform sampler2D breakable_texture : hint_default_transparent;
+instance uniform vec4 mask_color;
 
 void fragment() {
 	vec4 b_col = texture(breakable_texture, SCREEN_UV);
 	vec4 col = texture(TEXTURE, UV);
-	if (b_col.a > 0.0)
+	if (distance(b_col,mask_color) < .01)
 	{
 		COLOR = col;
 	}
