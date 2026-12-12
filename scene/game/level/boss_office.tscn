@@ -20,6 +20,8 @@ size = Vector2(1579, 252)
 radius = 61.0
 height = 130.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtmdh"]
+
 [node name="BossOffice" type="Node2D" unique_id=315354771]
 visibility_layer = 3
 
@@ -30,6 +32,7 @@ position = Vector2(43, -34)
 mass = 21.063
 gravity_scale = 0.194
 script = ExtResource("1_7gtnn")
+melt_speed = 0.609
 total_value = 26
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
@@ -56,6 +59,7 @@ shape = SubResource("RectangleShape2D_48l0d")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=161149970]
 position = Vector2(-393, 12)
+collision_layer = 0
 script = ExtResource("3_76tt0")
 
 [node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1174992679]
@@ -64,19 +68,27 @@ texture = ExtResource("2_vx6a1")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1796914344]
 shape = SubResource("CapsuleShape2D_76tt0")
 
-[node name="Breaker" type="Area2D" parent="CharacterBody2D" unique_id=810517201]
-monitoring = false
+[node name="Breaker" type="Node2D" parent="CharacterBody2D" unique_id=1485004048]
 script = ExtResource("4_48l0d")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Breaker" unique_id=1859559316]
-polygon = PackedVector2Array(-1, 28, 3, -19, 130, -19, 131, 21)
+[node name="BreakerBody" type="CharacterBody2D" parent="CharacterBody2D/Breaker" unique_id=686806825]
 
-[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/Breaker" unique_id=2133123374]
+[node name="BreakerArea" type="Area2D" parent="CharacterBody2D/Breaker/BreakerBody" unique_id=810517201]
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Breaker/BreakerBody/BreakerArea" unique_id=1859559316]
+polygon = PackedVector2Array(59, 26, 52, -23, 169, -21, 170, 26)
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/Breaker/BreakerBody/BreakerArea/CollisionPolygon2D" unique_id=2133123374]
 offset_left = 86.0
 offset_top = -19.0
 offset_right = 126.0
 offset_bottom = 21.0
 color = Color(0.17254902, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Breaker/BreakerBody" unique_id=1214637033]
+position = Vector2(111, 5)
+shape = SubResource("RectangleShape2D_xtmdh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=298898158]
 offset_left = -730.0

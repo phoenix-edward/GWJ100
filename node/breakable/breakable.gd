@@ -9,6 +9,8 @@ const POLYGON_SCALE: float = 1.02
 var build_polygon: bool = false
 @export_range(1,5)
 var polygon_definition: float = 3
+@export_range(0,5)
+var melt_speed: float = .5
 @export_range(0,1)
 var destruction_threshold: float = .1
 @export
@@ -18,7 +20,7 @@ var liftable: bool
 @export_range(0, 1000)
 var total_value: int = 20
 
-
+var time_since_melt: float
 var _max_size: float
 
 @onready 
@@ -78,7 +80,9 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 		if not polygons.is_empty():
 			for new_polygon in polygons:
 				var new_breakable: Breakable = duplicate()
-				end_value += round(total_value * (get_polygon_area(new_polygon)/_max_size))
+				var new_value : int = round(total_value * (get_polygon_area(new_polygon)/_max_size))
+				end_value += new_value
+				new_breakable.total_value = new_value
 				get_parent().add_child(new_breakable)
 				new_breakable.assign_polygon(new_polygon)
 
@@ -86,7 +90,7 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 		GameState.current_cash += earned_value
 	else:
 		destroy()
-	
+	time_since_melt = 0
 
 
 func assign_polygon(polygon: PackedVector2Array) -> void:
@@ -98,7 +102,6 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
-	var c_a = get_polygon_area(polygon_collision.polygon)
 	if get_polygon_area(polygon_collision.polygon)/_max_size <= destruction_threshold:
 		destroy()
 		return
