@@ -21,7 +21,7 @@ var liftable: bool
 var total_value: int = 20
 
 var time_since_melt: float
-var _max_size: float
+var max_size: float
 
 @onready 
 var polygon_collision: CollisionPolygon2D = $PolygonCollision
@@ -33,11 +33,11 @@ var sprite: Sprite2D = $Sprite2D
 
 var current_value: int:
 	get:
-		return round(total_value * (get_polygon_area(polygon_collision.polygon)/_max_size))
+		return round(total_value * (get_polygon_area(polygon_collision.polygon)/max_size))
 
 
 func  _ready() -> void:
-	_max_size = get_polygon_area(polygon_collision.polygon)
+	max_size = get_polygon_area(polygon_collision.polygon)
 
 
 func _process(_delta: float) -> void:
@@ -75,19 +75,22 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 		var polygon_nullable : Variant = polygons.pop_front()
 		var polygon_area: float = get_polygon_area(polygon_nullable)
 		assign_polygon(polygon_nullable)
-		end_value += round(total_value * (polygon_area/_max_size))
+		end_value += round(total_value * (polygon_area/max_size))
 		
 		if not polygons.is_empty():
 			for new_polygon in polygons:
 				var new_breakable: Breakable = duplicate()
-				var new_value : int = round(total_value * (get_polygon_area(new_polygon)/_max_size))
+				var new_area: float = get_polygon_area(new_polygon)
+				var new_value : int = round(total_value * (new_area/max_size))
 				end_value += new_value
 				new_breakable.total_value = new_value
 				get_parent().add_child(new_breakable)
 				new_breakable.assign_polygon(new_polygon)
+				new_breakable.max_size = new_area
 
 		var earned_value = start_value - end_value
-		GameState.current_cash += earned_value
+		if not is_queued_for_deletion():
+			GameState.current_cash += earned_value
 	else:
 		destroy()
 	time_since_melt = 0
@@ -102,9 +105,8 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
-	if get_polygon_area(polygon_collision.polygon)/_max_size <= destruction_threshold:
+	if get_polygon_area(polygon_collision.polygon)/max_size <= destruction_threshold:
 		destroy()
-		return
 
 
 func populate_collision_shape() -> void:
