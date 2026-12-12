@@ -32,7 +32,24 @@ func _process(_delta: float) -> void:
 
 
 func subtract_polgon(polygon: PackedVector2Array) -> void:
-	polygon_mask.polygon
+	var rotated_polygon := PackedVector2Array()
+	
+	for point in polygon_collision.polygon:
+		var new_point: Vector2 = point.rotated(rotation)
+		rotated_polygon.append(new_point)
+	
+	var polygon_nullable : Variant = Geometry2D.clip_polygons(rotated_polygon, polygon).front()
+	if not polygon_nullable:
+		return
+	
+	var poly := PackedVector2Array()
+	
+	for point in polygon_nullable:
+		var new_point: Vector2 = point.rotated(-rotation)
+		poly.append(new_point)
+	
+	polygon_mask.polygon = poly
+	polygon_collision.polygon = poly
 
 
 func populate_collision_shape() -> void:
