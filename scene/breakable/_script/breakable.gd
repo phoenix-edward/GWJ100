@@ -17,7 +17,7 @@ var destruction_threshold: float = .1
 @export
 var breakable_name: StringName
 @export
-var liftable: bool
+var floating: bool
 @export_range(0, 1000)
 var total_value: int = 20
 
@@ -39,6 +39,10 @@ var current_value: int:
 
 func  _ready() -> void:
 	if not Engine.is_editor_hint():
+		if floating:
+			disable_mode = CollisionObject2D.DISABLE_MODE_MAKE_STATIC
+			process_mode = Node.PROCESS_MODE_DISABLED
+		
 		max_size = get_polygon_area(polygon_collision.polygon)
 		mask_color = Color(randf(), randf(), randf(), 1)
 		polygon_mask.color = mask_color
@@ -102,6 +106,9 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 
 
 func assign_polygon(polygon: PackedVector2Array) -> void:
+	if floating:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	var poly := PackedVector2Array()
 	
 	for point in polygon:

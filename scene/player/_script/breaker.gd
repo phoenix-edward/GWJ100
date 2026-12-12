@@ -29,8 +29,8 @@ func _process(delta: float) -> void:
 			breaker_area.global_position = get_collision_point()
 			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(get_collision_point())]
 		else:
-			breaker_area.global_position = target_position
-			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(target_position)]
+			breaker_area.global_position = to_global(target_position)
+			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(to_global(target_position))]
 		
 	else:
 		breaker_area.position = Vector2.ZERO
@@ -56,6 +56,9 @@ func _input(event: InputEvent) -> void:
 					theta = PI/4.0
 				else:
 					theta = PI * (3/4.0)
+					
+			if theta < 0:
+				pass
 			rotation = theta
 
 

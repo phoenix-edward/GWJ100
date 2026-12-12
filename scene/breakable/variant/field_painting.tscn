@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://3g260lfawu3v"]
+
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="1_6trw1"]
+[ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://scene/breakable/_script/breakable.gd" id="2_147bv"]
+[ext_resource type="Texture2D" uid="uid://cxdsfnmk5s0j4" path="res://scene/breakable/_sprite/field_painting.png" id="3_6trw1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
+shader = ExtResource("1_6trw1")
+
+[node name="Computer" type="RigidBody2D" unique_id=1478266046]
+visibility_layer = 3
+material = SubResource("ShaderMaterial_3tlyc")
+center_of_mass_mode = 1
+script = ExtResource("2_147bv")
+melt_speed = 0.022
+breakable_name = &"computer"
+floating = true
+total_value = 100
+metadata/_custom_type_script = "uid://dotau5n7sbphl"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=152936878]
+position = Vector2(25, 56)
+texture = ExtResource("3_6trw1")
+
+[node name="PolygonMask" type="Polygon2D" parent="." unique_id=1564304167]
+visibility_layer = 2
+color = Color(0.34458897, 0.2254604, 0.5018591, 1)
+polygon = PackedVector2Array(-53.54, -59.259995, 48.46, -59.259995, 48.46, 15.200001, -53.54, 15.200001, -53.54, -59.259995)
+
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="." unique_id=895287362]
+self_modulate = Color(1, 0, 0, 0.5019608)
+polygon = PackedVector2Array(-53.54, -59.259995, 48.46, -59.259995, 48.46, 15.200001, -53.54, 15.200001, -53.54, -59.259995)
