@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://co4vwason4dtf"]
+
+[ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="1_8xedm"]
+
+[node name="Game" type="Node2D" unique_id=1798251291]
+
+[node name="SubViewport2" type="SubViewport" parent="." unique_id=1280487446]
+transparent_bg = true
+handle_input_locally = false
+canvas_cull_mask = 4294966274
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="SubViewport2" unique_id=962949838]
+position = Vector2(878, 524)
+
+[node name="Icon2" type="Sprite2D" parent="SubViewport2" unique_id=145959357]
+visibility_layer = 2
+position = Vector2(1404, 322)
+texture = ExtResource("1_8xedm")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=72216700]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=24224806]
+handle_input_locally = false
+canvas_cull_mask = 4294966273
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Icon" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=1910208441]
+position = Vector2(1011, 356)
+texture = ExtResource("1_8xedm")
+
+[node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport" unique_id=2030791962]
+position = Vector2(958, 547)

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://0j3eegy6x8tg"]
+
+[ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://node/breakable/breakable.gd" id="1_7gtnn"]
+[ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="2_vx6a1"]
+[ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/player.gd" id="3_76tt0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48l0d"]
+size = Vector2(1579, 252)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_76tt0"]
+radius = 61.0
+height = 130.0
+
+[node name="Node2D" type="Node2D" unique_id=315354771]
+
+[node name="Breakable" type="RigidBody2D" parent="." unique_id=909246206]
+position = Vector2(1, 68)
+gravity_scale = 0.194
+script = ExtResource("1_7gtnn")
+polygon_definition = 1.0
+cost = 0
+metadata/_custom_type_script = "uid://dotau5n7sbphl"
+
+[node name="Sprite2D" type="Sprite2D" parent="Breakable" unique_id=1650586093]
+texture = ExtResource("2_vx6a1")
+
+[node name="PolygonMask" type="Polygon2D" parent="Breakable" unique_id=373683801]
+self_modulate = Color(0, 0, 1, 0.5019608)
+visibility_layer = 2
+polygon = PackedVector2Array(-65.28, -53.04, -64.26, -56.1, -63.239998, -58.14, -58.14, -63.239998, -56.1, -64.26, -53.04, -65.28, 52.02, -65.28, 55.079998, -64.26, 57.12, -63.239998, 60.18, -60.18, 61.199997, -59.16, 63.239998, -56.1, 64.26, -53.04, 64.26, 52.02, 63.239998, 55.079998, 61.199997, 58.14, 60.18, 59.16, 59.16, 60.18, 58.14, 61.199997, 55.079998, 63.239998, 52.02, 64.26, -53.04, 64.26, -56.1, 63.239998, -59.16, 61.199997, -60.18, 60.18, -63.239998, 57.12, -64.26, 55.079998, -65.28, 52.02, -65.28, -53.04)
+
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="Breakable" unique_id=1476368735]
+self_modulate = Color(1, 0, 0, 0.5019608)
+polygon = PackedVector2Array(-65.28, -53.04, -64.26, -56.1, -63.239998, -58.14, -58.14, -63.239998, -56.1, -64.26, -53.04, -65.28, 52.02, -65.28, 55.079998, -64.26, 57.12, -63.239998, 60.18, -60.18, 61.199997, -59.16, 63.239998, -56.1, 64.26, -53.04, 64.26, 52.02, 63.239998, 55.079998, 61.199997, 58.14, 60.18, 59.16, 59.16, 60.18, 58.14, 61.199997, 55.079998, 63.239998, 52.02, 64.26, -53.04, 64.26, -56.1, 63.239998, -59.16, 61.199997, -60.18, 60.18, -63.239998, 57.12, -64.26, 55.079998, -65.28, 52.02, -65.28, -53.04)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1867895329]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=210589125]
+position = Vector2(59.5, 259)
+shape = SubResource("RectangleShape2D_48l0d")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1468565858]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=161149970]
+position = Vector2(-393, 12)
+script = ExtResource("3_76tt0")
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1174992679]
+texture = ExtResource("2_vx6a1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1796914344]
+shape = SubResource("CapsuleShape2D_76tt0")
+
+[node name="Breaker" type="Area2D" parent="CharacterBody2D" unique_id=810517201]
+position = Vector2(96, -3)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Breaker" unique_id=1859559316]
