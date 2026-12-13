@@ -4,12 +4,39 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -600.0
+@onready
+var breaker: Breaker = $Breaker
+@onready
+var anim_player: AnimationPlayer = $AnimationPlayer
+
+func _process(_delta: float) -> void:
+	if breaker.rotation > PI/2 or breaker.rotation < -PI/2.0:
+		$Icon.flip_h = true
+		$Breaker/ArmSprite.flip_v = true
+		$Node2D/Head.flip_h = true
+		if breaker.rotation < 0:
+			$Node2D.rotation = clamp(breaker.rotation + PI, -PI/8,PI/8)
+		else:
+			$Node2D.rotation = clamp(breaker.rotation - PI, -PI/8,PI/8)
+	else:
+		$Icon.flip_h = false
+		$Breaker/ArmSprite.flip_v = false
+		$Node2D/Head.flip_h = false
+		$Node2D.rotation = clamp(breaker.rotation, -PI/8,PI/8)
 
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		if not anim_player.current_animation == "jump":
+			anim_player.play("jump")
+	elif velocity.length() > 1:
+		if not anim_player.current_animation == "move":
+			anim_player.play("move")
+	else:
+		if not anim_player.current_animation == "idle":
+			anim_player.play("idle")
 	
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():

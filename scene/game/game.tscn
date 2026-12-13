@@ -47,7 +47,7 @@ render_target_update_mode = 4
 [node name="MoneyCounter" type="Label" parent="CanvasLayer" unique_id=1477671179]
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
 script = ExtResource("2_l2vx3")
 
 [node name="DamageClaimer" type="Label" parent="CanvasLayer" unique_id=810164967]

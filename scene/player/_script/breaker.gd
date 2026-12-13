@@ -12,6 +12,8 @@ var breaker_area: Area2D = $BreakerArea
 var breakables: Array[Breakable]
 @onready
 var breaker_line: Line2D = $BreakerLine
+@onready
+var ray_point: Node2D = $RayPoint
 
 func _ready() -> void:
 	breaker_area.body_entered.connect(_on_body_entered)
@@ -27,10 +29,10 @@ func _process(delta: float) -> void:
 		target_position = Vector2.RIGHT * 10000
 		if is_colliding():
 			breaker_area.global_position = get_collision_point()
-			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(get_collision_point())]
+			breaker_line.points = [ray_point.position, breaker_line.to_local(get_collision_point())]
 		else:
 			breaker_area.global_position = to_global(target_position)
-			breaker_line.points = [Vector2.ZERO, breaker_line.to_local(to_global(target_position))]
+			breaker_line.points = [ray_point.position, breaker_line.to_local(to_global(target_position))]
 		
 	else:
 		breaker_area.position = Vector2.ZERO
@@ -47,19 +49,18 @@ func _input(event: InputEvent) -> void:
 			firing = false
 			breaker_area.monitoring = false
 	elif event is InputEventMouse:
-		if firing:
-			var mouse_event := event as InputEventMouse
-			var mouse_position = mouse_event.global_position - get_screen_transform().origin
-			var theta: float = mouse_position.angle()
-			if theta < PI * (3/4.0) and theta > PI/4.0:
-				if theta < PI/2.0:
-					theta = PI/4.0
-				else:
-					theta = PI * (3/4.0)
-					
-			if theta < 0:
-				pass
-			rotation = theta
+		var mouse_event := event as InputEventMouse
+		var mouse_position = mouse_event.global_position - get_screen_transform().origin
+		var theta: float = mouse_position.angle()
+		if theta < PI * (3/4.0) and theta > PI/4.0:
+			if theta < PI/2.0:
+				theta = PI/4.0
+			else:
+				theta = PI * (3/4.0)
+				
+		if theta < 0:
+			pass
+		rotation = theta
 
 
 func _on_body_entered(body: PhysicsBody2D) -> void:
