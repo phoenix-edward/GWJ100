@@ -12,12 +12,13 @@ func _ready() -> void:
 
 
 func _on_object_destroyed(breakable: Breakable) -> void:
-	text = breakable.breakable_name.to_upper() + " DESTROYED!"
+	text = "$" + str(breakable.total_value) + " " + breakable.breakable_name.to_upper() + " DESTROYED!"
 	timer.start(1)
 	show()
 	if tween and tween.is_running():
 		tween.stop()
 		self_modulate.a = 1
+
 
 func _on_timer_time_out() -> void:
 	tween = get_tree().create_tween()

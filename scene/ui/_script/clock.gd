@@ -1,0 +1,10 @@
+class_name Clock
+extends Label
+
+var _time_remaining: float = 60 * 5
+
+func _process(delta: float) -> void:
+	text = str(floor(int(_time_remaining)  / 60)) + ":" + str(int(_time_remaining)%60)
+	if _time_remaining > 0:
+		_time_remaining -= delta
+		_time_remaining = max(_time_remaining,0)

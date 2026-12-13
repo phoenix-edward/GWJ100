@@ -8,15 +8,16 @@
 [ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/_script/player.gd" id="3_76tt0"]
 [ext_resource type="PackedScene" uid="uid://enpml7xolr6" path="res://scene/breakable/variant/desk_chair.tscn" id="3_y7cf5"]
 [ext_resource type="Script" uid="uid://co8lbxinh810n" path="res://scene/player/_script/breaker.gd" id="4_48l0d"]
-[ext_resource type="Texture2D" uid="uid://dlunj6v2dn8x4" path="res://scene/breakable/_sprite/front_desk.png" id="7_ukr1r"]
+[ext_resource type="Texture2D" uid="uid://dvqota0o310vt" path="res://scene/breakable/_sprite/welcome_sign.png" id="5_jxey3"]
+[ext_resource type="Texture2D" uid="uid://bg3kcyshr80g3" path="res://scene/breakable/_sprite/corpo_sign.png" id="6_c626w"]
 [ext_resource type="PackedScene" uid="uid://3g260lfawu3v" path="res://scene/breakable/variant/field_painting.tscn" id="7_y7cf5"]
 [ext_resource type="PackedScene" uid="uid://c8me3cqq5rboe" path="res://scene/breakable/variant/desk_plant.tscn" id="8_1eypv"]
+[ext_resource type="PackedScene" uid="uid://b6688k8d26ed0" path="res://scene/breakable/variant/front_desk.tscn" id="8_c626w"]
 [ext_resource type="PackedScene" uid="uid://dgq0b5mw30feq" path="res://scene/breakable/variant/flower_vase.tscn" id="9_fp8jq"]
+[ext_resource type="PackedScene" uid="uid://vcnest3lnrmr" path="res://scene/breakable/variant/display_table.tscn" id="9_rj6ve"]
+[ext_resource type="PackedScene" uid="uid://66wq3oym4hf2" path="res://scene/breakable/variant/trophy.tscn" id="12_gb3nm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
-shader = ExtResource("1_xtmdh")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ukr1r"]
 shader = ExtResource("1_xtmdh")
 
 [sub_resource type="Animation" id="Animation_5pf0g"]
@@ -49,11 +50,14 @@ tracks/0/keys = {
 "values": [0.0, 1.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_rfcvi"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6trw1"]
 _data = {
 &"RESET": SubResource("Animation_5pf0g"),
 &"disintegrate": SubResource("Animation_hqu0x")
 }
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rj6ve"]
+shader = ExtResource("1_xtmdh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48l0d"]
 size = Vector2(4371, 252)
@@ -69,10 +73,10 @@ visibility_layer = 3
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=997588572]
 offset_left = -2868.0
-offset_top = -1306.0
+offset_top = -416.0
 offset_right = 1542.0
-offset_bottom = 546.0
-color = Color(0.85403526, 0.78111196, 0.7813177, 1)
+offset_bottom = 263.0
+color = Color(0.76309997, 0.67859995, 0.78, 1)
 
 [node name="Desk" parent="." unique_id=1992117146 instance=ExtResource("1_4eh0j")]
 position = Vector2(-7, 97)
@@ -82,8 +86,68 @@ max_contacts_reported = 5
 position = Vector2(106, -47)
 collision_layer = 2
 
-[node name="Computer" parent="." unique_id=1478266046 instance=ExtResource("2_xtmdh")]
+[node name="WelcomeSign" type="RigidBody2D" parent="." unique_id=1478266046]
+visibility_layer = 3
 material = SubResource("ShaderMaterial_3tlyc")
+position = Vector2(-439, -124)
+collision_layer = 2
+collision_mask = 2
+center_of_mass_mode = 1
+script = ExtResource("2_y7cf5")
+melt_speed = 0.205
+breakable_name = &"welcome sign"
+floating = true
+total_value = 100
+metadata/_custom_type_script = "uid://dotau5n7sbphl"
+
+[node name="Sprite2D" type="Sprite2D" parent="WelcomeSign" unique_id=152936878]
+position = Vector2(5, 68)
+texture = ExtResource("5_jxey3")
+
+[node name="PolygonMask" type="Polygon2D" parent="WelcomeSign" unique_id=1564304167]
+visibility_layer = 2
+color = Color(0.34458897, 0.2254604, 0.5018591, 1)
+polygon = PackedVector2Array(-120.46, -49.299995, 131.48, -49.299995, 131.48, 28.220001, -120.46, 28.220001, -120.46, -49.299995)
+
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="WelcomeSign" unique_id=895287362]
+self_modulate = Color(1, 0, 0, 0.5019608)
+polygon = PackedVector2Array(-120.46, -49.299995, 131.48, -49.299995, 131.48, 28.220001, -120.46, 28.220001, -120.46, -49.299995)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WelcomeSign" unique_id=2038253308]
+libraries/ = SubResource("AnimationLibrary_6trw1")
+
+[node name="CorpoSign" type="RigidBody2D" parent="." unique_id=1939287484]
+visibility_layer = 3
+material = SubResource("ShaderMaterial_3tlyc")
+position = Vector2(495, -103)
+collision_layer = 2
+collision_mask = 2
+center_of_mass_mode = 1
+script = ExtResource("2_y7cf5")
+melt_speed = 0.095
+breakable_name = &"corpo sign"
+floating = true
+total_value = 15
+metadata/_custom_type_script = "uid://dotau5n7sbphl"
+
+[node name="Sprite2D" type="Sprite2D" parent="CorpoSign" unique_id=115547747]
+position = Vector2(5, 37)
+texture = ExtResource("6_c626w")
+
+[node name="PolygonMask" type="Polygon2D" parent="CorpoSign" unique_id=1750319620]
+visibility_layer = 2
+color = Color(0.34458897, 0.2254604, 0.5018591, 1)
+polygon = PackedVector2Array(-34.78, -55.82, 36.62, -55.82, 36.62, 45.16, -34.78, 45.16, -34.78, -55.82)
+
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="CorpoSign" unique_id=1260175856]
+self_modulate = Color(1, 0, 0, 0.5019608)
+polygon = PackedVector2Array(-34.78, -55.82, 36.62, -55.82, 36.62, 45.16, -34.78, 45.16, -34.78, -55.82)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CorpoSign" unique_id=1396979051]
+libraries/ = SubResource("AnimationLibrary_6trw1")
+
+[node name="Computer" parent="." unique_id=1035692001 instance=ExtResource("2_xtmdh")]
+material = SubResource("ShaderMaterial_rj6ve")
 position = Vector2(-7, 41)
 melt_speed = 0.206
 
@@ -95,7 +159,7 @@ position = Vector2(360, 97)
 max_contacts_reported = 5
 
 [node name="Computer2" parent="." unique_id=1849913005 instance=ExtResource("2_xtmdh")]
-material = SubResource("ShaderMaterial_3tlyc")
+material = SubResource("ShaderMaterial_rj6ve")
 position = Vector2(360, 41)
 
 [node name="DeskChair2" parent="." unique_id=90451635 instance=ExtResource("3_y7cf5")]
@@ -108,39 +172,15 @@ position = Vector2(880, 129)
 position = Vector2(689, 97)
 max_contacts_reported = 5
 
+[node name="DisplayTable" parent="." unique_id=48183734 instance=ExtResource("9_rj6ve")]
+position = Vector2(1184, 97)
+
 [node name="Computer3" parent="." unique_id=272255763 instance=ExtResource("2_xtmdh")]
-material = SubResource("ShaderMaterial_3tlyc")
+material = SubResource("ShaderMaterial_rj6ve")
 position = Vector2(689, 41)
 
-[node name="Front Desk" type="RigidBody2D" parent="." unique_id=749886042]
-visibility_layer = 3
-material = SubResource("ShaderMaterial_ukr1r")
+[node name="Front Desk" parent="." unique_id=681868293 instance=ExtResource("8_c626w")]
 position = Vector2(-427, 81)
-collision_layer = 3
-collision_mask = 2
-mass = 14.03
-center_of_mass_mode = 1
-script = ExtResource("2_y7cf5")
-melt_speed = 0.279
-breakable_name = &"Front Desk"
-total_value = 50
-metadata/_custom_type_script = "uid://dotau5n7sbphl"
-
-[node name="Sprite2D" type="Sprite2D" parent="Front Desk" unique_id=299675147]
-position = Vector2(3, -78)
-texture = ExtResource("7_ukr1r")
-
-[node name="PolygonMask" type="Polygon2D" parent="Front Desk" unique_id=1000981907]
-visibility_layer = 2
-color = Color(0.9024349, 0.45523128, 0.67277956, 1)
-polygon = PackedVector2Array(-78.6, -49.440002, 56.04, -49.440002, 71.34, -48.42, 72.36, -41.28, 73.38, -20.880001, 76.44, 50.520004, 76.44, 51.539993, -78.6, 51.539993, -78.6, -49.440002)
-
-[node name="PolygonCollision" type="CollisionPolygon2D" parent="Front Desk" unique_id=1505899851]
-self_modulate = Color(1, 0, 0, 0.5019608)
-polygon = PackedVector2Array(-78.6, -49.440002, 56.04, -49.440002, 71.34, -48.42, 72.36, -41.28, 73.38, -20.880001, 76.44, 50.520004, 76.44, 51.539993, -78.6, 51.539993, -78.6, -49.440002)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Front Desk" unique_id=363434316]
-libraries/ = SubResource("AnimationLibrary_rfcvi")
 
 [node name="DeskPlant" parent="." unique_id=117253593 instance=ExtResource("8_1eypv")]
 position = Vector2(-466, 31)
@@ -155,6 +195,15 @@ mass = 1.501
 melt_speed = 0.169
 breakable_name = &"Desk Plant"
 total_value = 15
+
+[node name="Trophy" parent="." unique_id=490037912 instance=ExtResource("12_gb3nm")]
+position = Vector2(1177, 48)
+
+[node name="Trophy2" parent="." unique_id=827172149 instance=ExtResource("12_gb3nm")]
+position = Vector2(1227, 48)
+
+[node name="Trophy3" parent="." unique_id=1369639215 instance=ExtResource("12_gb3nm")]
+position = Vector2(1277, 48)
 
 [node name="FlowerVase" parent="." unique_id=1686354315 instance=ExtResource("9_fp8jq")]
 position = Vector2(-408, 31)
@@ -174,6 +223,9 @@ script = ExtResource("3_76tt0")
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1468565858]
 position = Vector2(393, -66)
+drag_vertical_enabled = true
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
 
 [node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1174992679]
 texture = ExtResource("2_vx6a1")
@@ -213,5 +265,5 @@ end_cap_mode = 2
 offset_left = -2864.0
 offset_top = 131.0
 offset_right = 1528.0
-offset_bottom = 628.9415
-color = Color(0.26666668, 0.13725491, 0.101960786, 1)
+offset_bottom = 316.0
+color = Color(0.3, 0.162, 0.16890003, 1)

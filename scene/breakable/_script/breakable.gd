@@ -96,6 +96,7 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				new_breakable.sub_breakables.clear()
 				sub_breakables.append(new_breakable)
 				get_parent().add_child(new_breakable)
+				get_parent().move_child(new_breakable, get_index() + 1)
 				new_breakable.assign_polygon(new_polygon)
 				new_breakable.top_breakable = top_breakable if top_breakable else self
 			
