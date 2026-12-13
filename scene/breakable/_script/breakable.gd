@@ -3,7 +3,7 @@ class_name Breakable
 extends RigidBody2D
 
 const TRANSPARENCY_THRESHOLD: float = .5
-const POLYGON_SCALE: float = 1.02
+const POLYGON_SCALE: float = 1
 const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
 
 @export
@@ -99,7 +99,6 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				get_parent().move_child(new_breakable, get_index() + 1)
 				new_breakable.assign_polygon(new_polygon)
 				new_breakable.top_breakable = top_breakable if top_breakable else self
-			
 
 	else:
 		if top_breakable:
@@ -159,7 +158,7 @@ func populate_collision_shape() -> void:
 				if empty_up or empty_down or empty_left or empty_left or empty_right:
 					var point := Vector2(x,y) - Vector2(img.get_width()/2.0, img.get_height()/2.0)
 					#scale polygons slightly
-					point *= POLYGON_SCALE
+					point += POLYGON_SCALE * point.normalized()
 					point += sprite.position
 					collision_points.append(point)
 	polygon_collision.polygon = Geometry2D.convex_hull(collision_points)
