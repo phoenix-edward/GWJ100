@@ -50,8 +50,11 @@ collision_layer = 3
 collision_mask = 2
 mass = 38.746
 center_of_mass_mode = 1
-max_contacts_reported = 5
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("2_pxs6h")
+polygon_definition = 3.657
+polygon_scale = 1.065
 melt_speed = 0.242
 destruction_threshold = 0.665
 breakable_name = &"display table"
@@ -65,11 +68,11 @@ texture = ExtResource("3_4vb0a")
 [node name="PolygonMask" type="Polygon2D" parent="." unique_id=1398831019]
 visibility_layer = 2
 color = Color(0.14898358, 0.23302162, 0.4726555, 1)
-polygon = PackedVector2Array(-54.984108, 29.796906, -51.26641, -47.537098, 129.50427, -47.533024, 133.22, 29.800003, 133.21692, 30.802307, 132.20969, 31.807625, 131.20245, 32.812866, 129.1939, 32.81893, 128.18954, 32.82196, 127.18514, 32.82499, 126.1807, 32.82802, 124.17166, 32.83407, 123.16707, 32.837082, -44.93167, 32.83407, -46.940712, 32.82802, -47.945152, 32.82499, -48.949554, 32.82196, -49.953903, 32.81893, -52.96666, 32.809837, -53.973854, 31.804573, -54.981026, 30.799232, -54.984108, 29.796906)
+polygon = PackedVector2Array(-55.78471, 34.08, -52.589706, -48.99, 135.9153, -48.99, 139.1103, 34.08, -55.78471, 34.08)
 
 [node name="PolygonCollision" type="CollisionPolygon2D" parent="." unique_id=469178107]
 self_modulate = Color(1, 0, 0, 0.5019608)
-polygon = PackedVector2Array(-54.984108, 29.796906, -51.26641, -47.537098, 129.50427, -47.533024, 133.22, 29.800003, 133.21692, 30.802307, 132.20969, 31.807625, 131.20245, 32.812866, 129.1939, 32.81893, 128.18954, 32.82196, 127.18514, 32.82499, 126.1807, 32.82802, 124.17166, 32.83407, 123.16707, 32.837082, -44.93167, 32.83407, -46.940712, 32.82802, -47.945152, 32.82499, -48.949554, 32.82196, -49.953903, 32.81893, -52.96666, 32.809837, -53.973854, 31.804573, -54.981026, 30.799232, -54.984108, 29.796906)
+polygon = PackedVector2Array(-55.78471, 34.08, -52.589706, -48.99, 135.9153, -48.99, 139.1103, 34.08, -55.78471, 34.08)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1789926060]
 libraries/ = SubResource("AnimationLibrary_5pf0g")

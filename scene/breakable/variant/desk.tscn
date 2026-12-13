@@ -48,9 +48,12 @@ visibility_layer = 3
 material = SubResource("ShaderMaterial_3tlyc")
 collision_layer = 3
 collision_mask = 2
-mass = 38.746
+mass = 52.79
 center_of_mass_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("2_5pf0g")
+polygon_scale = 1.037
 melt_speed = 0.279
 breakable_name = &"desk"
 total_value = 50
@@ -63,11 +66,11 @@ texture = ExtResource("3_tuwkv")
 [node name="PolygonMask" type="Polygon2D" parent="." unique_id=1513998924]
 visibility_layer = 2
 color = Color(0.14898358, 0.23302162, 0.4726555, 1)
-polygon = PackedVector2Array(-89.92, -50.120003, 93.67999, -50.120003, 93.67999, 34.539993, -89.92, 34.539993, -89.92, -50.120003)
+polygon = PackedVector2Array(-90.61306, -52.886997, 96.04693, -52.886997, 96.04693, 33.184, -90.61306, 33.184, -90.61306, -52.886997)
 
 [node name="PolygonCollision" type="CollisionPolygon2D" parent="." unique_id=354586542]
 self_modulate = Color(1, 0, 0, 0.5019608)
-polygon = PackedVector2Array(-89.92, -50.120003, 93.67999, -50.120003, 93.67999, 34.539993, -89.92, 34.539993, -89.92, -50.120003)
+polygon = PackedVector2Array(-90.61306, -52.886997, 96.04693, -52.886997, 96.04693, 33.184, -90.61306, 33.184, -90.61306, -52.886997)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=670328336]
 libraries/ = SubResource("AnimationLibrary_5pf0g")

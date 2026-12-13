@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://xwqit24q67rq"]
+
+[ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/_script/player.gd" id="1_ajqqa"]
+[ext_resource type="Script" uid="uid://co8lbxinh810n" path="res://scene/player/_script/breaker.gd" id="2_rkmeh"]
+[ext_resource type="Texture2D" uid="uid://ciqvqdxwarc4g" path="res://scene/player/_sprite/spiff_arm.png" id="3_732fb"]
+[ext_resource type="AudioStream" uid="uid://dg4njmxdf8u4t" path="res://audio/laser.ogg" id="3_rkmeh"]
+[ext_resource type="Texture2D" uid="uid://d2aw2aw7ekpc3" path="res://scene/player/_sprite/spiff_head.png" id="4_hfhxk"]
+[ext_resource type="Texture2D" uid="uid://codewx4ryfkii" path="res://scene/player/_sprite/spiff.png" id="5_pisg7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xtmdh"]
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7cf5"]
+size = Vector2(120, 20)
+
+[sub_resource type="Animation" id="Animation_jmxq6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ex5yn"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t0yg3"]
+resource_name = "jump"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_sdk4j"]
+resource_name = "move"
+length = 0.6000100089408457
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t0yg3"]
+_data = {
+&"RESET": SubResource("Animation_jmxq6"),
+&"idle": SubResource("Animation_ex5yn"),
+&"jump": SubResource("Animation_t0yg3"),
+&"move": SubResource("Animation_sdk4j")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=714642977]
+collision_layer = 0
+script = ExtResource("1_ajqqa")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=90259875]
+position = Vector2(393, -66)
+drag_vertical_enabled = true
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+
+[node name="Breaker" type="RayCast2D" parent="." unique_id=654686125]
+target_position = Vector2(22.15, 0)
+collision_mask = 3
+script = ExtResource("2_rkmeh")
+
+[node name="LaserSoundPlayer" type="AudioStreamPlayer2D" parent="Breaker" unique_id=1116599786]
+stream = ExtResource("3_rkmeh")
+
+[node name="RayPoint" type="Node2D" parent="Breaker" unique_id=1081349901]
+position = Vector2(114, 0)
+
+[node name="ArmSprite" type="Sprite2D" parent="Breaker" unique_id=1868995502]
+texture = ExtResource("3_732fb")
+
+[node name="BreakerArea" type="Area2D" parent="Breaker" unique_id=586065666]
+collision_mask = 3
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Breaker/BreakerArea" unique_id=973327529]
+shape = SubResource("CircleShape2D_xtmdh")
+
+[node name="ColorRect" type="ColorRect" parent="Breaker/BreakerArea/CollisionPolygon2D" unique_id=884160424]
+visible = false
+offset_left = -21.0
+offset_top = -18.0
+offset_right = 19.0
+offset_bottom = 22.0
+color = Color(0.17254902, 1, 1, 1)
+
+[node name="BreakerLine" type="Line2D" parent="Breaker" unique_id=87073282]
+points = PackedVector2Array(0, 0, 100, 0)
+width = 30.0
+default_color = Color(1, 0, 0, 0.5176471)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Node2D" type="Node2D" parent="Breaker" unique_id=1791166650]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=105757907]
+position = Vector2(3, -40)
+
+[node name="Head" type="Sprite2D" parent="Node2D" unique_id=432118931]
+position = Vector2(1, 33)
+texture = ExtResource("4_hfhxk")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1864287240]
+position = Vector2(4, -10)
+texture = ExtResource("5_pisg7")
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=867783268]
+position = Vector2(1, 57)
+shape = SubResource("RectangleShape2D_y7cf5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=792125071]
+libraries/ = SubResource("AnimationLibrary_t0yg3")

@@ -14,6 +14,8 @@ var breakables: Array[Breakable]
 var breaker_line: Line2D = $BreakerLine
 @onready
 var ray_point: Node2D = $RayPoint
+@onready
+var laser_sound_player: AudioStreamPlayer2D = $LaserSoundPlayer
 
 func _ready() -> void:
 	breaker_area.body_entered.connect(_on_body_entered)
@@ -33,10 +35,13 @@ func _process(delta: float) -> void:
 		else:
 			breaker_area.global_position = to_global(target_position)
 			breaker_line.points = [ray_point.position, breaker_line.to_local(to_global(target_position))]
-		
+		if not laser_sound_player.playing:
+			laser_sound_player.play()
 	else:
 		breaker_area.position = Vector2.ZERO
 		breaker_line.hide()
+		if laser_sound_player.playing:
+			laser_sound_player.stop()
 
 
 func _input(event: InputEvent) -> void:

@@ -2,14 +2,15 @@
 class_name Breakable
 extends RigidBody2D
 
-const TRANSPARENCY_THRESHOLD: float = .5
-const POLYGON_SCALE: float = 1
+const TRANSPARENCY_THRESHOLD: float = .2
 const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
 
 @export
 var build_polygon: bool = false
 @export_range(1,5)
 var polygon_definition: float = 1
+@export_range(1,2)
+var polygon_scale: float = 1.05
 @export_range(0,5)
 var melt_speed: float = .5
 @export_range(0,1)
@@ -28,6 +29,7 @@ var time_since_melt: float
 var max_size: float
 var sub_breakables: Array[Breakable]
 var top_breakable: Breakable
+var collision_audio_player: AudioStreamPlayer2D
 
 @onready 
 var polygon_collision: CollisionPolygon2D = $PolygonCollision
@@ -36,9 +38,19 @@ var polygon_mask: Polygon2D = $PolygonMask
 @onready
 var sprite: Sprite2D = $Sprite2D
 var mask_color: Color
+var contacted: bool = false
 
 
 func  _ready() -> void:
+	contact_monitor = true
+	max_contacts_reported = 1
+	body_entered.connect(_on_collision)
+	collision_audio_player = get_node_or_null("CollisionAudioPlayer")
+	if not collision_audio_player:
+		collision_audio_player = AudioStreamPlayer2D.new()
+		collision_audio_player.name = "CollisionAudioPlayer"
+		collision_audio_player.stream = load("res://audio/thud.ogg")
+		add_child(collision_audio_player)
 	if not Engine.is_editor_hint():
 		disintegration_pct = 0
 		if floating:
@@ -58,6 +70,10 @@ func _process(_delta: float) -> void:
 			populate_collision_shape()
 	if disintegration_pct > 0:
 		sprite.set_instance_shader_parameter("disintegration_pct", disintegration_pct)
+
+
+func _on_collision(_body:PhysicsBody2D) -> void:
+	contacted = true
 
 
 func get_polygon_area(points: PackedVector2Array) -> float:
@@ -91,10 +107,10 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				var new_breakable: Breakable = duplicate()
 				new_breakable.sub_breakables.clear()
 				sub_breakables.append(new_breakable)
+				new_breakable.top_breakable = top_breakable if top_breakable else self
 				get_parent().add_child(new_breakable)
 				get_parent().move_child(new_breakable, get_index() + 1)
 				new_breakable.assign_polygon(new_polygon)
-				new_breakable.top_breakable = top_breakable if top_breakable else self
 
 	else:
 		if top_breakable and not top_breakable.queued_for_destruction:
@@ -129,6 +145,15 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	polygon_collision.polygon = poly
 
 
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	var calculated_force : float = state.linear_velocity.length() * (1 - (1/mass)) * (get_polygon_area(polygon_collision.polygon)/ max_size)
+	if calculated_force > 40 and contacted:
+		contacted = false
+		collision_audio_player.pitch_scale = 1 - (randf()/5)
+		collision_audio_player.volume_linear = .5 + (50/calculated_force)
+		collision_audio_player.play()
+
+
 func populate_collision_shape() -> void:
 	var img: Image = sprite.texture.get_image()
 	var collision_points := PackedVector2Array()
@@ -154,8 +179,8 @@ func populate_collision_shape() -> void:
 				if empty_up or empty_down or empty_left or empty_left or empty_right:
 					var point := Vector2(x,y) - Vector2(img.get_width()/2.0, img.get_height()/2.0)
 					#scale polygons slightly
-					point += POLYGON_SCALE * point.normalized()
 					point += sprite.position
+					point *= polygon_scale
 					collision_points.append(point)
 	polygon_collision.polygon = Geometry2D.convex_hull(collision_points)
 	polygon_mask.polygon = polygon_collision.polygon

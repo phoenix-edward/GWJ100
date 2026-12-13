@@ -15,6 +15,10 @@ run/main_scene="uid://co4vwason4dtf"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://18pp0a2wmhi3"
+
 [autoload]
 
 GameState="*uid://denr3jsi6g52t"
