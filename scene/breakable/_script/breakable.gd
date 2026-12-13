@@ -22,7 +22,7 @@ var floating: bool
 var total_value: int = 20
 @export_range(0,1)
 var disintegration_pct: float
-
+var queued_for_destruction: bool = false
 
 var time_since_melt: float
 var max_size: float
@@ -36,10 +36,6 @@ var polygon_mask: Polygon2D = $PolygonMask
 @onready
 var sprite: Sprite2D = $Sprite2D
 var mask_color: Color
-
-var current_value: int:
-	get:
-		return round(total_value * (get_polygon_area(polygon_collision.polygon)/max_size))
 
 
 func  _ready() -> void:
@@ -101,18 +97,18 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				new_breakable.top_breakable = top_breakable if top_breakable else self
 
 	else:
-		if top_breakable:
+		if top_breakable and not top_breakable.queued_for_destruction:
 			top_breakable.destroy()
-		else:
+		elif not top_breakable and not queued_for_destruction:
 			destroy()
 		return
 	
 	var area: float = get_total_area() if not top_breakable else top_breakable.get_total_area()
 		
 	if area/max_size < destruction_threshold:
-		if top_breakable:
+		if top_breakable and not top_breakable.queued_for_destruction:
 			top_breakable.destroy()
-		else:
+		elif not top_breakable and not queued_for_destruction:
 			destroy()
 
 	
@@ -166,6 +162,12 @@ func populate_collision_shape() -> void:
 
 
 func destroy() -> void:
+	queued_for_destruction = true
+	print(name)
+	
+	if "@" in name or "_" in name:
+		pass
+	
 	GameState.current_cash += total_value
 	GameState.object_destroyed.emit(self)
 	# disintegrate animation
@@ -191,6 +193,7 @@ func disintegrete() -> void:
 
 func _on_disintegration_complete(_anim: String) -> void:
 	queue_free()
+
 
 func get_total_area() -> float:
 	var area: float = get_polygon_area(polygon_collision.polygon)
