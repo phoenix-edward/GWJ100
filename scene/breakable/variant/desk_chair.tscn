@@ -52,8 +52,8 @@ mass = 14.03
 center_of_mass_mode = 1
 script = ExtResource("2_bdca3")
 melt_speed = 0.204
-breakable_name = &"computer"
-total_value = 100
+destruction_threshold = 0.361
+breakable_name = &"Desk Chair"
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=299675147]

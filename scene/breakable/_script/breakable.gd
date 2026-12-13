@@ -167,6 +167,7 @@ func populate_collision_shape() -> void:
 
 func destroy() -> void:
 	GameState.current_cash += total_value
+	GameState.object_destroyed.emit(self)
 	# disintegrate animation
 	for breakable: Breakable in sub_breakables:
 		if is_instance_valid(breakable):
@@ -175,6 +176,11 @@ func destroy() -> void:
 
 
 func disintegrete() -> void:
+	
+	for breakable: Breakable in sub_breakables:
+		if is_instance_valid(breakable):
+			breakable.disintegrete()
+	
 	set_collision_layer_value(1, false)
 	set_collision_layer_value(2, false)
 	if not $AnimationPlayer.is_playing():
