@@ -13,16 +13,21 @@ var polygon_definition: float = 1
 @export_range(0,5)
 var melt_speed: float = .5
 @export_range(0,1)
-var destruction_threshold: float = .1
+var destruction_threshold: float = .25
 @export
 var breakable_name: StringName
 @export
 var floating: bool
 @export_range(0, 1000)
 var total_value: int = 20
+@export_range(0,1)
+var disintegration_pct: float
+
 
 var time_since_melt: float
 var max_size: float
+var sub_breakables: Array[Breakable]
+var top_breakable: Breakable
 
 @onready 
 var polygon_collision: CollisionPolygon2D = $PolygonCollision
@@ -39,6 +44,7 @@ var current_value: int:
 
 func  _ready() -> void:
 	if not Engine.is_editor_hint():
+		disintegration_pct = 0
 		if floating:
 			disable_mode = CollisionObject2D.DISABLE_MODE_MAKE_STATIC
 			process_mode = Node.PROCESS_MODE_DISABLED
@@ -54,6 +60,8 @@ func _process(_delta: float) -> void:
 		if build_polygon:
 			build_polygon = false
 			populate_collision_shape()
+	if disintegration_pct > 0:
+		sprite.set_instance_shader_parameter("disintegration_pct", disintegration_pct)
 
 
 func get_polygon_area(points: PackedVector2Array) -> float:
@@ -72,8 +80,6 @@ func get_polygon_area(points: PackedVector2Array) -> float:
 
 func subtract_polgon(polygon: PackedVector2Array) -> void:
 	var rotated_polygon := PackedVector2Array()
-	var start_value: int = current_value
-	var end_value: int = 0
 	
 	for point in polygon_collision.polygon:
 		var new_point: Vector2 = point.rotated(rotation)
@@ -82,26 +88,34 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 	
 	if not polygons.is_empty():
 		var polygon_nullable : Variant = polygons.pop_front()
-		var polygon_area: float = get_polygon_area(polygon_nullable)
 		assign_polygon(polygon_nullable)
-		end_value += round(total_value * (polygon_area/max_size))
 		
 		if not polygons.is_empty():
 			for new_polygon in polygons:
 				var new_breakable: Breakable = duplicate()
-				var new_area: float = get_polygon_area(new_polygon)
-				var new_value : int = round(total_value * (new_area/max_size))
-				end_value += new_value
-				new_breakable.total_value = new_value
+				new_breakable.sub_breakables.clear()
+				sub_breakables.append(new_breakable)
 				get_parent().add_child(new_breakable)
 				new_breakable.assign_polygon(new_polygon)
-				new_breakable.max_size = new_area
+				new_breakable.top_breakable = top_breakable if top_breakable else self
+			
 
-		var earned_value = start_value - end_value
-		if not is_queued_for_deletion():
-			GameState.current_cash += earned_value
 	else:
-		destroy()
+		if top_breakable:
+			top_breakable.destroy()
+		else:
+			destroy()
+		return
+	
+	var area: float = get_total_area() if not top_breakable else top_breakable.get_total_area()
+		
+	if area/max_size < destruction_threshold:
+		if top_breakable:
+			top_breakable.destroy()
+		else:
+			destroy()
+
+	
 	time_since_melt = 0
 
 
@@ -117,8 +131,6 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
-	if get_polygon_area(polygon_collision.polygon)/max_size <= destruction_threshold:
-		destroy()
 
 
 func populate_collision_shape() -> void:
@@ -154,10 +166,33 @@ func populate_collision_shape() -> void:
 
 
 func destroy() -> void:
-	GameState.current_cash += current_value
+	GameState.current_cash += total_value
 	# disintegrate animation
+	for breakable: Breakable in sub_breakables:
+		if is_instance_valid(breakable):
+			breakable.disintegrete()
+	disintegrete()
+
+
+func disintegrete() -> void:
+	set_collision_layer_value(1, false)
+	set_collision_layer_value(2, false)
+	if not $AnimationPlayer.is_playing():
+		$AnimationPlayer.play("disintegrate")
+		if not $AnimationPlayer.animation_finished.is_connected(_on_disintegration_complete):
+			$AnimationPlayer.animation_finished.connect(_on_disintegration_complete)
+
+
+func _on_disintegration_complete(_anim: String) -> void:
 	queue_free()
+
+func get_total_area() -> float:
+	var area: float = get_polygon_area(polygon_collision.polygon)
 	
+	for breakable:Breakable in sub_breakables:
+		area += breakable.get_total_area()
+	return area
+
 
 func _draw() -> void:
 	pass

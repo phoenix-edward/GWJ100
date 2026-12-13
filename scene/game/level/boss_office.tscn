@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://0j3eegy6x8tg"]
 
 [ext_resource type="PackedScene" uid="uid://0b0x663c8ah" path="res://scene/breakable/variant/desk.tscn" id="1_4eh0j"]
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="1_xtmdh"]
 [ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="2_vx6a1"]
 [ext_resource type="PackedScene" uid="uid://d0chncn8gjomo" path="res://scene/breakable/variant/computer.tscn" id="2_xtmdh"]
 [ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/_script/player.gd" id="3_76tt0"]
@@ -8,8 +9,11 @@
 [ext_resource type="Script" uid="uid://co8lbxinh810n" path="res://scene/player/_script/breaker.gd" id="4_48l0d"]
 [ext_resource type="PackedScene" uid="uid://3g260lfawu3v" path="res://scene/breakable/variant/field_painting.tscn" id="7_y7cf5"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
+shader = ExtResource("1_xtmdh")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_48l0d"]
-size = Vector2(1579, 252)
+size = Vector2(2249, 252)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y7cf5"]
 size = Vector2(120, 20)
@@ -23,45 +27,63 @@ visibility_layer = 3
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=997588572]
 offset_left = -960.0
 offset_top = -539.0
-offset_right = 948.0
+offset_right = 1542.0
 offset_bottom = 546.0
 color = Color(0.85403526, 0.78111196, 0.7813177, 1)
 
 [node name="Desk" parent="." unique_id=1992117146 instance=ExtResource("1_4eh0j")]
-position = Vector2(-7, 95)
-collision_layer = 3
-collision_mask = 2
+position = Vector2(-7, 97)
 max_contacts_reported = 5
 
 [node name="FieldPainting" parent="." unique_id=583819275 instance=ExtResource("7_y7cf5")]
 position = Vector2(106, -47)
 collision_layer = 2
-collision_mask = 2
 
 [node name="Computer" parent="." unique_id=1478266046 instance=ExtResource("2_xtmdh")]
-position = Vector2(-7, 39)
-collision_layer = 3
-collision_mask = 2
+material = SubResource("ShaderMaterial_3tlyc")
+position = Vector2(-7, 41)
+melt_speed = 0.206
 
 [node name="DeskChair" parent="." unique_id=1853256171 instance=ExtResource("3_y7cf5")]
-position = Vector2(135, 127)
-collision_layer = 3
-collision_mask = 2
+position = Vector2(135, 129)
+
+[node name="Desk2" parent="." unique_id=286593890 instance=ExtResource("1_4eh0j")]
+position = Vector2(360, 97)
+max_contacts_reported = 5
+
+[node name="Computer2" parent="." unique_id=1849913005 instance=ExtResource("2_xtmdh")]
+material = SubResource("ShaderMaterial_3tlyc")
+position = Vector2(360, 41)
+
+[node name="DeskChair2" parent="." unique_id=90451635 instance=ExtResource("3_y7cf5")]
+position = Vector2(502, 129)
+
+[node name="Desk3" parent="." unique_id=937879318 instance=ExtResource("1_4eh0j")]
+position = Vector2(689, 97)
+max_contacts_reported = 5
+
+[node name="Computer3" parent="." unique_id=272255763 instance=ExtResource("2_xtmdh")]
+material = SubResource("ShaderMaterial_3tlyc")
+position = Vector2(689, 41)
+
+[node name="DeskChair3" parent="." unique_id=749886042 instance=ExtResource("3_y7cf5")]
+position = Vector2(831, 129)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1867895329]
 collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=210589125]
-position = Vector2(59.5, 259)
+position = Vector2(394.5, 259)
 shape = SubResource("RectangleShape2D_48l0d")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1468565858]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=161149970]
 position = Vector2(-393, 66)
 collision_layer = 0
 script = ExtResource("3_76tt0")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1468565858]
+position = Vector2(393, -66)
 
 [node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1174992679]
 texture = ExtResource("2_vx6a1")
@@ -100,6 +122,6 @@ end_cap_mode = 2
 [node name="ColorRect" type="ColorRect" parent="." unique_id=298898158]
 offset_left = -730.0
 offset_top = 131.0
-offset_right = 851.0
+offset_right = 1528.0
 offset_bottom = 387.0
 color = Color(0.26666668, 0.13725491, 0.101960786, 1)
