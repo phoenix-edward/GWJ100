@@ -16,6 +16,9 @@ var breaker_line: Line2D = $BreakerLine
 var ray_point: Node2D = $RayPoint
 @onready
 var laser_sound_player: AudioStreamPlayer2D = $LaserSoundPlayer
+@onready
+var melt_sound_player: AudioStreamPlayer2D = $MeltSoundPlayer
+var melt_tween : Tween
 
 func _ready() -> void:
 	breaker_area.body_entered.connect(_on_body_entered)
@@ -23,10 +26,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not breakables.is_empty():
-		for breakable in breakables:
-			melt(breakable, delta)	
 	if firing:
+		if not breakables.is_empty():
+			for breakable in breakables:
+				melt(breakable, delta)	
+		
 		breaker_line.show()
 		target_position = Vector2.RIGHT * 10000
 		if is_colliding():
@@ -42,19 +46,31 @@ func _process(delta: float) -> void:
 		breaker_line.hide()
 		if laser_sound_player.playing:
 			laser_sound_player.stop()
+			
+			
+func _physics_process(_delta: float) -> void:
+	if breakables.is_empty():
+		if melt_tween:
+			if melt_tween.is_running():
+				melt_tween.kill()
+			if melt_sound_player.volume_linear > 0.0001:
+				melt_tween = get_tree().create_tween()
+				melt_tween.tween_property(melt_sound_player, "volume_linear", 0.0001, .1)
+				melt_tween.play()
+
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var input_mouse_event := event as InputEventMouseButton
-		if input_mouse_event.pressed:
+		if input_mouse_event.pressed and input_mouse_event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			firing = true
 			breaker_area.monitoring = true
-		else:
+		elif input_mouse_event.is_released() and input_mouse_event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			firing = false
 			breaker_area.monitoring = false
-	elif event is InputEventMouse:
-		var mouse_event := event as InputEventMouse
+	elif event is InputEventMouseMotion:
+		var mouse_event := event as InputEventMouseMotion
 		var mouse_position = mouse_event.global_position - get_screen_transform().origin
 		var theta: float = mouse_position.angle()
 		if theta < PI * (3/4.0) and theta > PI/4.0:
@@ -70,13 +86,21 @@ func _input(event: InputEvent) -> void:
 
 func _on_body_entered(body: PhysicsBody2D) -> void:
 	if body is Breakable:
+		if breakables.is_empty():
+			if not melt_sound_player.playing:
+				melt_sound_player.play()
+			if melt_tween:
+				melt_tween.kill()
+			melt_tween = get_tree().create_tween()
+			melt_tween.tween_property(melt_sound_player, "volume_db", 0, .2)
+			melt_tween.play()
+
 		breakables.append(body)
-		
 
 func _on_body_exited(body: PhysicsBody2D) -> void:
 	if body is Breakable:
 		if body in breakables:
-			breakables.erase(body)
+			breakables.erase.call_deferred(body)
 
 
 func points_from_radius(radius: float, sides: int) -> PackedVector2Array:

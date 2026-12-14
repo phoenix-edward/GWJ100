@@ -146,11 +146,18 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	var calculated_force : float = state.linear_velocity.length() * (1 - (1/mass)) * (get_polygon_area(polygon_collision.polygon)/ max_size)
-	if calculated_force > 40 and contacted:
+	var calculated_force: float
+	for i in range(get_contact_count()):
+		if state.get_contact_impulse(i).length() > calculated_force:
+			calculated_force = state.get_contact_impulse(i).length() *.05
+	var current_area: float = get_polygon_area(polygon_collision.polygon)
+	var current_area_pct: float = (current_area/max_size)
+	calculated_force *= mass * current_area_pct
+	
+	if contacted and calculated_force > 100:
 		contacted = false
-		collision_audio_player.pitch_scale = 1 - (randf()/5)
-		collision_audio_player.volume_linear = .5 + (50/calculated_force)
+		collision_audio_player.pitch_scale = clamp(10 - clampf((mass) * current_area_pct, 0,9.99),1.5,14)
+		collision_audio_player.volume_db =  - 1 -(collision_audio_player.pitch_scale / 10) - 5
 		collision_audio_player.play()
 
 
