@@ -8,6 +8,8 @@ const JUMP_VELOCITY = -600.0
 var breaker: Breaker = $Breaker
 @onready
 var anim_player: AnimationPlayer = $AnimationPlayer
+@onready
+var cam: Camera2D = $Camera2D
 
 func _process(_delta: float) -> void:
 	if breaker.rotation > PI/2 or breaker.rotation < -PI/2.0:

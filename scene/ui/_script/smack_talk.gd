@@ -13,10 +13,20 @@ var tween: Tween
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GameState.object_destroyed.connect(_on_object_destroyed)
+	GameState.door_area_entered.connect(_on_door_area_entered)
+	GameState.door_area_exited.connect(_on_door_area_exited)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_door_area_entered(door: Door) -> void:
+	if tween:
+		tween.kill()
+	modulate.a = 1
+	text = "RIGHT CLICK TO GO TO " + door.next_level.to_upper()
+
+
+func _on_door_area_exited() -> void:
+	if not tween:
+		modulate.a = 0
 
 
 func _on_object_destroyed(breakable: Breakable) -> void:

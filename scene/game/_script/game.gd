@@ -4,11 +4,52 @@ extends Node
 var level_viewport: Viewport = %LevelViewport
 @onready
 var breakable_viewport: Viewport = %BreakableViewport
+var active_door: Door
+@export
+var current_level: Level
 
 func _ready() -> void:
 	breakable_viewport.world_2d = level_viewport.world_2d
-	
-	
+	current_level.process_mode = Node.PROCESS_MODE_ALWAYS
+	current_level.show()
+	for node: Node in level_viewport.get_tree().get_nodes_in_group("player"):
+		if current_level.is_ancestor_of(node):
+			(node.cam as Camera2D).make_current()
+			
+	GameState.door_area_entered.connect(_on_door_entered)
+	GameState.door_area_exited.connect(_on_door_exited)
+
+
 func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("breakable_texture", breakable_viewport.get_texture())
 	breakable_viewport.get_camera_2d().global_position = level_viewport.get_camera_2d().global_position
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and not event.is_echo():
+		var input_mouse_button_event := event as InputEventMouseButton
+		if input_mouse_button_event.pressed and input_mouse_button_event.button_index == MouseButton.MOUSE_BUTTON_RIGHT:
+			if active_door:
+				load_next_level()
+
+
+func _on_door_entered(door: Door) -> void:
+	active_door = door
+	
+	
+func _on_door_exited() -> void:
+	active_door = null
+
+
+func load_next_level() -> void:
+	var next_level: Level = level_viewport.get_node(active_door.next_level)
+	for node: Node in level_viewport.get_tree().get_nodes_in_group("player"):
+		if next_level.is_ancestor_of(node):
+			node.position.x = active_door.spawn_position
+			(node.cam as Camera2D).make_current()
+	current_level.process_mode = Node.PROCESS_MODE_DISABLED
+	current_level.hide()
+	next_level.show()
+	next_level.process_mode = Node.PROCESS_MODE_ALWAYS
+	current_level = next_level
+	
