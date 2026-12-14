@@ -119,14 +119,6 @@ monitoring = false
 [node name="CollisionPolygon2D" type="CollisionShape2D" parent="Breaker/BreakerArea" unique_id=973327529]
 shape = SubResource("CircleShape2D_xtmdh")
 
-[node name="ColorRect" type="ColorRect" parent="Breaker/BreakerArea/CollisionPolygon2D" unique_id=884160424]
-visible = false
-offset_left = -21.0
-offset_top = -18.0
-offset_right = 19.0
-offset_bottom = 22.0
-color = Color(0.17254902, 1, 1, 1)
-
 [node name="BreakerLine" type="Line2D" parent="Breaker" unique_id=87073282]
 points = PackedVector2Array(0, 0, 100, 0)
 width = 30.0

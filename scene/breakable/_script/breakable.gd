@@ -11,8 +11,9 @@ var build_polygon: bool = false
 var polygon_definition: float = 1
 @export_range(1,2)
 var polygon_scale: float = 1.05
-@export_range(0,5)
-var melt_speed: float = .5
+@export_range(0.2, 1)
+var melt_scale: float = 1
+var melt_speed: float = .2
 @export_range(0,1)
 var destruction_threshold: float = .25
 @export
@@ -99,11 +100,19 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 	var polygons: Array = Geometry2D.clip_polygons(rotated_polygon, polygon)
 	
 	if not polygons.is_empty():
+		
+		if polygons.size() == 2:
+			if Geometry2D.is_polygon_clockwise(polygons[1]):
+				return
+		
 		var polygon_nullable : Variant = polygons.pop_front()
 		assign_polygon(polygon_nullable)
 		
 		if not polygons.is_empty():
 			for new_polygon in polygons:
+				
+				if Geometry2D.is_polygon_clockwise(new_polygon):
+					pass
 				var new_breakable: Breakable = duplicate()
 				new_breakable.sub_breakables.clear()
 				sub_breakables.append(new_breakable)
@@ -189,6 +198,7 @@ func populate_collision_shape() -> void:
 					point += sprite.position
 					point *= polygon_scale
 					collision_points.append(point)
+					
 	polygon_collision.polygon = Geometry2D.convex_hull(collision_points)
 	polygon_mask.polygon = polygon_collision.polygon
 
@@ -232,6 +242,7 @@ func get_total_area() -> float:
 	
 	for breakable:Breakable in sub_breakables:
 		area += breakable.get_total_area()
+	
 	return area
 
 

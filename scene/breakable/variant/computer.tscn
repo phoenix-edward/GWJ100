@@ -51,6 +51,7 @@ collision_mask = 2
 mass = 14.03
 center_of_mass_mode = 1
 script = ExtResource("2_swesk")
+melt_scale = 0.59
 breakable_name = &"computer"
 total_value = 100
 metadata/_custom_type_script = "uid://dotau5n7sbphl"

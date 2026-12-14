@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://7aynibgd5m1v" path="res://scene/game/level/entry.scn" id="2_tr56l"]
 [ext_resource type="Script" uid="uid://14xjcpoodv21" path="res://scene/ui/_script/damage_claimer.gd" id="4_82mss"]
 [ext_resource type="Script" uid="uid://dhqljpf8jk68i" path="res://scene/ui/_script/clock.gd" id="5_tr56l"]
+[ext_resource type="Script" uid="uid://daa87rarmigdu" path="res://scene/ui/_script/smack_talk.gd" id="6_0tn4t"]
 
 [node name="Game" type="Node2D" unique_id=1798251291]
 script = ExtResource("1_l2vx3")
@@ -45,29 +46,45 @@ render_target_update_mode = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647849803]
 
-[node name="MoneyCounter" type="Label" parent="CanvasLayer" unique_id=1477671179]
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 48
-script = ExtResource("2_l2vx3")
-
-[node name="DamageClaimer" type="Label" parent="CanvasLayer" unique_id=810164967]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=950070522]
+custom_minimum_size = Vector2(1920, 1080)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -20.0
 offset_right = 20.0
-offset_bottom = 23.0
+offset_bottom = 91.0
 grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="DamageClaimer" type="Label" parent="CanvasLayer/MarginContainer" unique_id=810164967]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
 script = ExtResource("4_82mss")
 
-[node name="Clock" type="Label" parent="CanvasLayer" unique_id=493964143]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 67.0
-grow_horizontal = 0
+[node name="MoneyCounter" type="Label" parent="CanvasLayer/MarginContainer" unique_id=1477671179]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+script = ExtResource("2_l2vx3")
+
+[node name="Clock" type="Label" parent="CanvasLayer/MarginContainer" unique_id=493964143]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
 script = ExtResource("5_tr56l")
+
+[node name="SmackTalk" type="Label" parent="CanvasLayer/MarginContainer" unique_id=340233827]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+script = ExtResource("6_0tn4t")

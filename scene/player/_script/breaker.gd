@@ -121,8 +121,9 @@ func melt(breakable: Breakable, delta: float) -> void:
 	if breakable.time_since_melt >= breakable.melt_speed:
 		var polygon = points_from_radius((breaker_polygon.shape as CircleShape2D).radius, 20)
 		for point in polygon:
-			var new_point: Vector2 = breaker_polygon.global_position - breakable.global_position
-			new_point = point.rotated(rotation) + new_point
+			var new_point: Vector2 = point
+			new_point *= lerpf(breakable.melt_scale, 1.0, 1 - (breakable.get_polygon_area(breakable.polygon_collision.polygon)/breakable.max_size))
+			new_point += breaker_polygon.global_position - breakable.global_position
 			points.append(new_point)
 		
 		breakable.subtract_polgon(points)
