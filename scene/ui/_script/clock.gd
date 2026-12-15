@@ -1,7 +1,7 @@
 class_name Clock
 extends Label
 
-var _time_remaining: float = 60 * 5
+var _time_remaining: float = 60 * 2.5
 
 func _process(delta: float) -> void:
 	text = str(floor(int(_time_remaining)  / 60)) + ":" + (str(int(_time_remaining)%60).pad_zeros(2))

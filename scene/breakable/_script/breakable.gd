@@ -54,15 +54,24 @@ func  _ready() -> void:
 		add_child(collision_audio_player)
 	if not Engine.is_editor_hint():
 		disintegration_pct = 0
-		if floating:
-			disable_mode = CollisionObject2D.DISABLE_MODE_MAKE_STATIC
-			process_mode = Node.PROCESS_MODE_DISABLED
-		
 		max_size = get_polygon_area(polygon_collision.polygon)
 		mask_color = Color(randf(), randf(), randf(), 1)
 		polygon_mask.color = mask_color
 		sprite.material = SPRITE_MATERIAL.duplicate()
 		sprite.set_instance_shader_parameter("mask_color", mask_color)
+		
+		if floating:
+			visibility_changed.connect(_on_visibility_changed)
+
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree():
+		disable_mode = CollisionObject2D.DISABLE_MODE_MAKE_STATIC
+		process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		disable_mode = CollisionObject2D.DISABLE_MODE_REMOVE
+		process_mode = Node.PROCESS_MODE_INHERIT
+
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -142,7 +151,7 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 
 func assign_polygon(polygon: PackedVector2Array) -> void:
 	if floating:
-		process_mode = Node.PROCESS_MODE_ALWAYS
+		process_mode = Node.PROCESS_MODE_INHERIT
 	
 	var poly := PackedVector2Array()
 	

@@ -25,7 +25,7 @@ func _on_door_area_entered(door: Door) -> void:
 
 
 func _on_door_area_exited() -> void:
-	if not tween:
+	if not tween or not tween.is_running():
 		modulate.a = 0
 
 

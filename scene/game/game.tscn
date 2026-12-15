@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://xwqit24q67rq" path="res://scene/player/player.tscn" id="17_t35ln"]
 [ext_resource type="AudioStream" uid="uid://c5t8aih1fn5sn" path="res://audio/thud.ogg" id="18_efkk3"]
 [ext_resource type="Script" uid="uid://gx7g3wipt60j" path="res://scene/game/level/_script/door.gd" id="19_7yvv2"]
+[ext_resource type="AudioStream" uid="uid://bnhyjru53bahw" path="res://audio/song.mp3" id="25_xx4si"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
 shader = ExtResource("6_tyw6f")
@@ -328,10 +329,6 @@ metadata/_custom_type_script = "uid://gx7g3wipt60j"
 position = Vector2(-1200, 0)
 shape = SubResource("RectangleShape2D_ex5yn")
 
-[node name="ColorRect" type="ColorRect" parent="LevelViewportContainer/LevelViewport/Entry2/Door" unique_id=1005672296]
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="Entry" parent="LevelViewportContainer/LevelViewport" unique_id=1993316283 instance=ExtResource("2_tr56l")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1032592306]
@@ -351,7 +348,7 @@ mouse_filter = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_bottom = 80
 
 [node name="DamageClaimer" type="Label" parent="CanvasLayer/MarginContainer" unique_id=810164967]
 layout_mode = 2
@@ -380,3 +377,8 @@ size_flags_vertical = 8
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 script = ExtResource("6_0tn4t")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2040768645]
+stream = ExtResource("25_xx4si")
+volume_db = -3.059
+autoplay = true

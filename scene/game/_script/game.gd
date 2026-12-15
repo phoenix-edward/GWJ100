@@ -7,14 +7,17 @@ var breakable_viewport: Viewport = %BreakableViewport
 var active_door: Door
 @export
 var current_level: Level
+var current_player: Player
 
 func _ready() -> void:
 	breakable_viewport.world_2d = level_viewport.world_2d
-	current_level.process_mode = Node.PROCESS_MODE_ALWAYS
+	current_level.process_mode = Node.PROCESS_MODE_INHERIT
 	current_level.show()
 	for node: Node in level_viewport.get_tree().get_nodes_in_group("player"):
 		if current_level.is_ancestor_of(node):
-			(node.cam as Camera2D).make_current()
+			current_player = node as Player
+			current_player.cam.make_current()
+			current_player.listener.make_current()
 			
 	GameState.door_area_entered.connect(_on_door_entered)
 	GameState.door_area_exited.connect(_on_door_exited)
@@ -45,11 +48,14 @@ func load_next_level() -> void:
 	var next_level: Level = level_viewport.get_node(active_door.next_level)
 	for node: Node in level_viewport.get_tree().get_nodes_in_group("player"):
 		if next_level.is_ancestor_of(node):
+			current_player.listener.clear_current()
+			current_player = node as Player
+			current_player.listener.make_current()
 			node.position.x = active_door.spawn_position
 			(node.cam as Camera2D).make_current()
 	current_level.process_mode = Node.PROCESS_MODE_DISABLED
 	current_level.hide()
 	next_level.show()
-	next_level.process_mode = Node.PROCESS_MODE_ALWAYS
+	next_level.process_mode = Node.PROCESS_MODE_INHERIT
 	current_level = next_level
 	
