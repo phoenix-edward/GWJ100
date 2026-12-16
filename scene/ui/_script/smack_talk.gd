@@ -4,7 +4,9 @@ const lines : Dictionary[StringName, String] = {
 	"welcome sign" : "Welcome this bozos!",
 	"trophy": "Number one workplace in hell!",
 	"corpo sign": "more like work to death!",
-	"computer": "no more boring emails, shannon!"
+	"computer": "no more boring emails, shannon!",
+	"laptop": "they never bought me a nice laptop!",
+	"fern": "i hated watering that damn thing!"
 }
 
 var lines_said: Array[StringName]
