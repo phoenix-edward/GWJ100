@@ -25,7 +25,15 @@ func _ready() -> void:
 	breaker_area.body_exited.connect(_on_body_exited)
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if breakables.is_empty():
+		if melt_tween:
+			if melt_tween.is_running():
+				melt_tween.kill()
+			if melt_sound_player.volume_linear > 0.0001:
+				melt_tween = get_tree().create_tween()
+				melt_tween.tween_property(melt_sound_player, "volume_linear", 0.0001, .1)
+				melt_tween.play()
 	if firing:
 		if not breakables.is_empty():
 			for breakable in breakables:
@@ -46,17 +54,6 @@ func _process(delta: float) -> void:
 		breaker_line.hide()
 		if laser_sound_player.playing:
 			laser_sound_player.stop()
-			
-			
-func _physics_process(_delta: float) -> void:
-	if breakables.is_empty():
-		if melt_tween:
-			if melt_tween.is_running():
-				melt_tween.kill()
-			if melt_sound_player.volume_linear > 0.0001:
-				melt_tween = get_tree().create_tween()
-				melt_tween.tween_property(melt_sound_player, "volume_linear", 0.0001, .1)
-				melt_tween.play()
 
 
 
