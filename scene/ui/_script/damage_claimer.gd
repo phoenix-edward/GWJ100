@@ -1,5 +1,5 @@
 class_name DamageClaimer
-extends Label
+extends RichTextLabel
 
 var timer: Timer = Timer.new()
 var tween: Tween
@@ -12,7 +12,13 @@ func _ready() -> void:
 
 
 func _on_object_destroyed(breakable: Breakable) -> void:
-	text = "$" + str(breakable.total_value) + " " + breakable.breakable_name.to_upper() + " DESTROYED!"
+	var color: String = "red"
+	if breakable.total_value >= 200:
+		color = "green"
+	elif breakable.total_value >= 100:
+		color = "yellow"
+	
+	text = "[color=" + color +"]$" + str(breakable.total_value) + "[/color] " + breakable.breakable_name.to_upper() + " DESTROYED!"
 	timer.start(1)
 	show()
 	if tween and tween.is_running():

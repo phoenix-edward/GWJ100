@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dteqdyryw1hpt"]
+
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="1_gh4uv"]
+[ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://scene/breakable/_script/breakable.gd" id="2_7k6ba"]
+[ext_resource type="Texture2D" uid="uid://odmmoe4xmpkr" path="res://scene/game/level/_sprite/fern.png" id="3_guj6n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
+shader = ExtResource("1_gh4uv")
+
+[sub_resource type="Animation" id="Animation_5pf0g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:disintegration_pct")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_hqu0x"]
+resource_name = "disintegrate"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:disintegration_pct")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5pf0g"]
+_data = {
+&"RESET": SubResource("Animation_5pf0g"),
+&"disintegrate": SubResource("Animation_hqu0x")
+}
+
+[node name="Fern" type="RigidBody2D" unique_id=889230814]
+visibility_layer = 3
+material = SubResource("ShaderMaterial_3tlyc")
+collision_layer = 3
+collision_mask = 2
+mass = 4.928
+center_of_mass_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("2_7k6ba")
+polygon_scale = 1.0
+melt_scale = 0.65
+melt_speed = 0.171
+destruction_threshold = 0.131
+breakable_name = &"fern"
+total_value = 40
+metadata/_custom_type_script = "uid://dotau5n7sbphl"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858479221]
+position = Vector2(-2, -103)
+texture = ExtResource("3_guj6n")
+
+[node name="PolygonMask" type="Polygon2D" parent="." unique_id=490591222]
+visibility_layer = 2
+color = Color(0.14898358, 0.23302162, 0.4726555, 1)
+polygon = PackedVector2Array(-45, -104, -40, -130, -34, -161, -5, -212, -3, -214, 4, -214, 6, -212, 30, -177, 51, -146, 51, -143, 41, -13, 40, -9, 34, 4, 28, 14, 21, 24, -9, 24, -16, 14, -22, 4, -28, -9, -29, -13, -45, -101, -45, -104)
+
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="." unique_id=1874875528]
+self_modulate = Color(1, 0, 0, 0.5019608)
+polygon = PackedVector2Array(-45, -104, -40, -130, -34, -161, -5, -212, -3, -214, 4, -214, 6, -212, 30, -177, 51, -146, 51, -143, 41, -13, 40, -9, 34, 4, 28, 14, 21, 24, -9, 24, -16, 14, -22, 4, -28, -9, -29, -13, -45, -101, -45, -104)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=132211306]
+libraries/ = SubResource("AnimationLibrary_5pf0g")

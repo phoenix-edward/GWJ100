@@ -3,6 +3,7 @@ class_name Breakable
 extends RigidBody2D
 
 const TRANSPARENCY_THRESHOLD: float = .2
+const AREA_THRESHOLD: float = 100
 const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
 
 @export
@@ -32,6 +33,7 @@ var max_size: float
 var sub_breakables: Array[Breakable]
 var top_breakable: Breakable
 var collision_audio_player: AudioStreamPlayer2D
+var total_mass: float
 
 @onready 
 var polygon_collision: CollisionPolygon2D = $PolygonCollision
@@ -48,6 +50,7 @@ func  _ready() -> void:
 	max_contacts_reported = 1
 	body_entered.connect(_on_collision)
 	collision_audio_player = get_node_or_null("CollisionAudioPlayer")
+	total_mass = mass
 	if not collision_audio_player:
 		collision_audio_player = AudioStreamPlayer2D.new()
 		collision_audio_player.name = "CollisionAudioPlayer"
@@ -107,6 +110,10 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 	for point in polygon_collision.polygon:
 		var new_point: Vector2 = point.rotated(rotation)
 		rotated_polygon.append(new_point)
+	
+	if not Geometry2D.intersect_polygons(rotated_polygon, polygon):
+		return
+	
 	var polygons: Array = Geometry2D.clip_polygons(rotated_polygon, polygon)
 	
 	if not polygons.is_empty():
@@ -120,9 +127,12 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 		
 		if not polygons.is_empty():
 			for new_polygon in polygons:
+				var new_area = get_polygon_area(new_polygon)
 				
-				if Geometry2D.is_polygon_clockwise(new_polygon):
-					pass
+				if new_area < AREA_THRESHOLD:
+					print(new_area)
+					continue
+				
 				var new_breakable: Breakable = duplicate()
 				new_breakable.sub_breakables.clear()
 				sub_breakables.append(new_breakable)
@@ -162,6 +172,7 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
+	mass = (get_polygon_area(poly)/max_size) * total_mass
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -214,9 +225,7 @@ func populate_collision_shape() -> void:
 
 
 func destroy() -> void:
-	queued_for_destruction = true
-	print(name)
-	
+	queued_for_destruction = true	
 	if "@" in name or "_" in name:
 		pass
 	

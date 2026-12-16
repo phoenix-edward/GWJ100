@@ -2,6 +2,7 @@ class_name Breaker
 extends RayCast2D
 
 const LASER_SPEED := 200
+const MELT_SPEED : float = .2
 var firing : bool
 var laser_updated := false
 
@@ -115,11 +116,11 @@ func points_from_radius(radius: float, sides: int) -> PackedVector2Array:
 func melt(breakable: Breakable, delta: float) -> void:
 	var points := PackedVector2Array()
 	breakable.time_since_melt += delta
-	if breakable.time_since_melt >= breakable.melt_speed:
+	if breakable.time_since_melt >= MELT_SPEED:
 		var polygon = points_from_radius((breaker_polygon.shape as CircleShape2D).radius, 20)
 		for point in polygon:
 			var new_point: Vector2 = point
-			#new_point *= lerpf(breakable.melt_scale, 1.0, 1 - (breakable.get_polygon_area(breakable.polygon_collision.polygon)/breakable.max_size))
+			new_point *= breakable.melt_scale #lerpf(breakable.melt_scale, 1.0, 1 - (breakable.get_polygon_area(breakable.polygon_collision.polygon)/breakable.max_size))
 			new_point += breaker_polygon.global_position - breakable.global_position
 			points.append(new_point)
 		

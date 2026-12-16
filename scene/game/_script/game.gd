@@ -29,7 +29,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("breakable_texture", breakable_viewport.get_texture())
 	breakable_viewport.get_camera_2d().global_position = level_viewport.get_camera_2d().global_position
-	print(level_viewport.get_camera_2d().drag_horizontal_offset)
 
 
 func _input(event: InputEvent) -> void:
