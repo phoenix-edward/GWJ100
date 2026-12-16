@@ -55,6 +55,7 @@ max_contacts_reported = 1
 script = ExtResource("2_bdca3")
 polygon_scale = 1.038
 melt_scale = 0.869
+melt_speed = 0.375
 destruction_threshold = 0.361
 breakable_name = &"Desk Chair"
 metadata/_custom_type_script = "uid://dotau5n7sbphl"

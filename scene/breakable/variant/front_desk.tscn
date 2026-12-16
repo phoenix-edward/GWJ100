@@ -55,6 +55,7 @@ max_contacts_reported = 1
 script = ExtResource("2_jo0fp")
 polygon_scale = 0.0
 melt_scale = 0.493
+melt_speed = 0.6819999999999999
 breakable_name = &"Front Desk"
 total_value = 50
 metadata/_custom_type_script = "uid://dotau5n7sbphl"

@@ -90,7 +90,8 @@ _data = {
 script = ExtResource("1_ajqqa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=90259875]
-position = Vector2(393, -66)
+position = Vector2(0, -66)
+drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_top_margin = 1.0
 drag_bottom_margin = 1.0

@@ -53,6 +53,7 @@ contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("2_147bv")
 melt_scale = 0.87
+melt_speed = 0.14300000000000002
 breakable_name = &"field painting"
 floating = true
 total_value = 100

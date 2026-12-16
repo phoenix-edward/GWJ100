@@ -56,6 +56,7 @@ script = ExtResource("2_pxs6h")
 polygon_definition = 3.657
 polygon_scale = 1.065
 melt_scale = 0.593
+melt_speed = 0.611
 destruction_threshold = 0.665
 breakable_name = &"display table"
 total_value = 80

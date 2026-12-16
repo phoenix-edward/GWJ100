@@ -50,10 +50,13 @@ collision_layer = 3
 collision_mask = 2
 mass = 14.03
 center_of_mass_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("2_swesk")
 melt_scale = 0.59
+melt_speed = 0.41500000000000004
 breakable_name = &"computer"
-total_value = 100
+total_value = 150
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=152936878]

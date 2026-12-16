@@ -53,6 +53,7 @@ center_of_mass_mode = 1
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("2_nxur3")
+melt_speed = 0.129
 destruction_threshold = 0.36
 breakable_name = &"Front Desk"
 total_value = 50

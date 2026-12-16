@@ -55,6 +55,7 @@ max_contacts_reported = 1
 script = ExtResource("2_b5js5")
 polygon_scale = 0.0
 melt_scale = 0.272
+melt_speed = 0.781
 destruction_threshold = 0.36
 breakable_name = &"Trophy"
 total_value = 120

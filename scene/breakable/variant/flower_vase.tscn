@@ -54,6 +54,7 @@ contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("2_6y44e")
 polygon_scale = 0.0
+melt_speed = 0.157
 destruction_threshold = 0.36
 breakable_name = &"Flower Vase"
 total_value = 25

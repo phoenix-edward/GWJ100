@@ -21,11 +21,15 @@ func _ready() -> void:
 			
 	GameState.door_area_entered.connect(_on_door_entered)
 	GameState.door_area_exited.connect(_on_door_exited)
+	breakable_viewport.get_camera_2d().global_position = level_viewport.get_camera_2d().global_position
+	level_viewport.get_camera_2d().drag_horizontal_offset = .001
+	breakable_viewport.get_camera_2d().drag_horizontal_offset = .001
 
 
 func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("breakable_texture", breakable_viewport.get_texture())
 	breakable_viewport.get_camera_2d().global_position = level_viewport.get_camera_2d().global_position
+	print(level_viewport.get_camera_2d().drag_horizontal_offset)
 
 
 func _input(event: InputEvent) -> void:
@@ -51,11 +55,15 @@ func load_next_level() -> void:
 			current_player.listener.clear_current()
 			current_player = node as Player
 			current_player.listener.make_current()
-			node.position.x = active_door.spawn_position
-			(node.cam as Camera2D).make_current()
+			current_player.global_position.x = active_door.spawn_position
+			current_player.cam.make_current()
+			breakable_viewport.get_camera_2d().global_position = current_player.cam.global_position
+			#dumb godot bug where if you assign the last set value to the offset it won't update
+			#hence a really small random float
+			current_player.cam.drag_horizontal_offset = randf() * .001
+			breakable_viewport.get_camera_2d().drag_horizontal_offset = randf() * .001
 	current_level.process_mode = Node.PROCESS_MODE_DISABLED
 	current_level.hide()
 	next_level.show()
 	next_level.process_mode = Node.PROCESS_MODE_INHERIT
 	current_level = next_level
-	

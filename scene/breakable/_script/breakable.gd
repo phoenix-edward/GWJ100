@@ -13,6 +13,7 @@ var polygon_definition: float = 1
 var polygon_scale: float = 1.05
 @export_range(0.2, 1)
 var melt_scale: float = 1
+@export_range(0.1,2)
 var melt_speed: float = .2
 @export_range(0,1)
 var destruction_threshold: float = .25
