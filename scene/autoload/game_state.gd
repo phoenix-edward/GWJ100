@@ -1,6 +1,9 @@
 # GameState
 extends Node
 
+const AVERAGE_VALUE: float = 100
+const RICH_VALUE: float = 200
+
 var current_cash: int
 
 @warning_ignore("unused_signal")

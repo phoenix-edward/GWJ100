@@ -5,6 +5,10 @@ extends RigidBody2D
 const TRANSPARENCY_THRESHOLD: float = .2
 const AREA_THRESHOLD: float = 100
 const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
+const CHEAP_AUDIO: AudioStream = preload("res://audio/cheap.ogg")
+const AVEERAGE_AUDIO: AudioStream = preload("res://audio/average.ogg")
+const RICH_AUDIO: AudioStream = preload("res://audio/rich.ogg")
+
 
 @export
 var build_polygon: bool = false
@@ -43,6 +47,7 @@ var polygon_mask: Polygon2D = $PolygonMask
 var sprite: Sprite2D = $Sprite2D
 var mask_color: Color
 var contacted: bool = false
+var destroyed_audio_player: AudioStreamPlayer
 
 
 func  _ready() -> void:
@@ -50,13 +55,22 @@ func  _ready() -> void:
 	max_contacts_reported = 1
 	body_entered.connect(_on_collision)
 	collision_audio_player = get_node_or_null("CollisionAudioPlayer")
+	destroyed_audio_player = get_node_or_null("DestroyedAudioPlayer")
 	total_mass = mass
 	if not collision_audio_player:
 		collision_audio_player = AudioStreamPlayer2D.new()
 		collision_audio_player.name = "CollisionAudioPlayer"
 		collision_audio_player.stream = load("res://audio/thud.ogg")
 		add_child(collision_audio_player)
+	if not top_level and not destroyed_audio_player:
+		destroyed_audio_player = AudioStreamPlayer.new()
+		destroyed_audio_player.name = "DestroyedAudioPlayer"
+		add_child(destroyed_audio_player)
+		destroyed_audio_player.volume_db = -2
+	elif destroyed_audio_player:
+		destroyed_audio_player.queue_free()
 	if not Engine.is_editor_hint():
+	
 		disintegration_pct = 0
 		max_size = get_polygon_area(polygon_collision.polygon)
 		mask_color = Color(randf(), randf(), randf(), 1)
@@ -225,7 +239,17 @@ func populate_collision_shape() -> void:
 
 
 func destroy() -> void:
-	queued_for_destruction = true	
+	queued_for_destruction = true
+	
+	if total_value < GameState.AVERAGE_VALUE:
+		destroyed_audio_player.stream = CHEAP_AUDIO
+	elif total_value < GameState.RICH_VALUE:
+		destroyed_audio_player.stream = AVEERAGE_AUDIO
+	else:
+		destroyed_audio_player.stream = RICH_AUDIO
+		
+	destroyed_audio_player.play()
+	
 	if "@" in name or "_" in name:
 		pass
 	
