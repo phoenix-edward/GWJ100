@@ -57,7 +57,7 @@ polygon_scale = 1.0
 melt_scale = 0.65
 melt_speed = 0.4270000000000001
 destruction_threshold = 0.228
-breakable_name = &"conference chair"
+breakable_name = &"chair"
 total_value = 50
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 

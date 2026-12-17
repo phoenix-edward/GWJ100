@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://co4vwason4dtf"]
 
 [ext_resource type="Script" uid="uid://drggo44c81clk" path="res://scene/game/_script/game.gd" id="1_l2vx3"]
+[ext_resource type="PackedScene" uid="uid://bnl5u56wr7333" path="res://scene/game/level/annex.scn" id="2_c7fbu"]
 [ext_resource type="PackedScene" uid="uid://c0djspew72bmq" path="res://scene/game/level/conference_room.scn" id="2_cirq1"]
 [ext_resource type="Script" uid="uid://b4nc6ycebwrkl" path="res://scene/ui/_script/money_counter.gd" id="2_l2vx3"]
 [ext_resource type="PackedScene" uid="uid://7aynibgd5m1v" path="res://scene/game/level/entry.scn" id="2_tr56l"]
+[ext_resource type="PackedScene" uid="uid://csrsxexslxwvb" path="res://scene/game/level/kitchen.scn" id="4_7d2hf"]
 [ext_resource type="Script" uid="uid://14xjcpoodv21" path="res://scene/ui/_script/damage_claimer.gd" id="4_82mss"]
 [ext_resource type="Script" uid="uid://dhqljpf8jk68i" path="res://scene/ui/_script/clock.gd" id="5_tr56l"]
 [ext_resource type="Script" uid="uid://daa87rarmigdu" path="res://scene/ui/_script/smack_talk.gd" id="6_0tn4t"]
@@ -44,9 +46,13 @@ canvas_cull_mask = 4294966273
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="ConferenceRoom" parent="LevelViewportContainer/LevelViewport" unique_id=315354771 instance=ExtResource("2_cirq1")]
+[node name="Annex" parent="LevelViewportContainer/LevelViewport" unique_id=315354771 instance=ExtResource("2_c7fbu")]
+
+[node name="Conference Room" parent="LevelViewportContainer/LevelViewport" unique_id=1534552620 instance=ExtResource("2_cirq1")]
 
 [node name="Entry" parent="LevelViewportContainer/LevelViewport" unique_id=1993316283 instance=ExtResource("2_tr56l")]
+
+[node name="Kitchen" parent="LevelViewportContainer/LevelViewport" unique_id=648175305 instance=ExtResource("4_7d2hf")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1032592306]
 
@@ -101,4 +107,3 @@ script = ExtResource("6_0tn4t")
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2040768645]
 stream = ExtResource("25_xx4si")
 volume_db = -4.588
-autoplay = true

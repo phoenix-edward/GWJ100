@@ -6,7 +6,9 @@ const lines : Dictionary[StringName, String] = {
 	"corpo sign": "more like work to death!",
 	"computer": "no more boring emails, shannon!",
 	"laptop": "they never bought me a nice laptop!",
-	"fern": "i hated watering that damn thing!"
+	"fern": "i hated watering that damn thing!",
+	"retirement sign": "$%*! you, ned!",
+	"hand wash sign": "i'll wash my hands in your tears!"
 }
 
 var lines_said: Array[StringName]

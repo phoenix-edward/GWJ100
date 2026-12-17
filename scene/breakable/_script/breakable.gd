@@ -3,7 +3,7 @@ class_name Breakable
 extends RigidBody2D
 
 const TRANSPARENCY_THRESHOLD: float = .2
-const AREA_THRESHOLD: float = 100
+const AREA_THRESHOLD: float = 150
 const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material/breakable_material.tres")
 const CHEAP_AUDIO: AudioStream = preload("res://audio/cheap.ogg")
 const AVEERAGE_AUDIO: AudioStream = preload("res://audio/average.ogg")
@@ -129,11 +129,13 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 		return
 	
 	var polygons: Array = Geometry2D.clip_polygons(rotated_polygon, polygon)
+	polygons.sort_custom(func(a,b): return get_polygon_area(a) > get_polygon_area(b))
 	
-	if not polygons.is_empty():
+	if not polygons.is_empty() and get_polygon_area(polygons[0]) > AREA_THRESHOLD:
 		
 		if polygons.size() == 2:
 			if Geometry2D.is_polygon_clockwise(polygons[1]):
+				print("Clocwise ", name)
 				return
 		
 		var polygon_nullable : Variant = polygons.pop_front()
@@ -144,7 +146,6 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				var new_area = get_polygon_area(new_polygon)
 				
 				if new_area < AREA_THRESHOLD:
-					print(new_area)
 					continue
 				
 				var new_breakable: Breakable = duplicate()
@@ -154,7 +155,7 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				get_parent().add_child(new_breakable)
 				get_parent().move_child(new_breakable, get_index() + 1)
 				new_breakable.assign_polygon(new_polygon)
-
+		
 	else:
 		if top_breakable and not top_breakable.queued_for_destruction:
 			top_breakable.destroy()
@@ -183,7 +184,7 @@ func assign_polygon(polygon: PackedVector2Array) -> void:
 	for point in polygon:
 		var new_point: Vector2 = point.rotated(-rotation)
 		poly.append(new_point)
-	
+	#poly = Geometry2D.convex_hull(poly)
 	polygon_mask.polygon = poly
 	polygon_collision.polygon = poly
 	mass = (get_polygon_area(poly)/max_size) * total_mass
