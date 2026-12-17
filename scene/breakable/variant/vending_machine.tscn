@@ -56,7 +56,6 @@ script = ExtResource("2_d43i8")
 polygon_scale = 1.0
 melt_scale = 0.65
 melt_speed = 0.696
-destruction_threshold = 0.11
 breakable_name = &"vending machine"
 total_value = 400
 metadata/_custom_type_script = "uid://dotau5n7sbphl"

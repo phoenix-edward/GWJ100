@@ -1,26 +1,30 @@
 [gd_scene format=3 uid="uid://0j3eegy6x8tg"]
 
-[ext_resource type="PackedScene" uid="uid://0b0x663c8ah" path="res://scene/breakable/variant/desk.tscn" id="1_4eh0j"]
-[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="1_xtmdh"]
-[ext_resource type="Texture2D" uid="uid://baeb2igwotwv4" path="res://icon.svg" id="2_vx6a1"]
-[ext_resource type="PackedScene" uid="uid://d0chncn8gjomo" path="res://scene/breakable/variant/computer.tscn" id="2_xtmdh"]
-[ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://scene/breakable/_script/breakable.gd" id="2_y7cf5"]
-[ext_resource type="Script" uid="uid://mgkmeudvguqn" path="res://scene/player/_script/player.gd" id="3_76tt0"]
-[ext_resource type="PackedScene" uid="uid://enpml7xolr6" path="res://scene/breakable/variant/desk_chair.tscn" id="3_y7cf5"]
-[ext_resource type="Script" uid="uid://co8lbxinh810n" path="res://scene/player/_script/breaker.gd" id="4_48l0d"]
-[ext_resource type="Texture2D" uid="uid://dvqota0o310vt" path="res://scene/breakable/_sprite/welcome_sign.png" id="5_jxey3"]
-[ext_resource type="Texture2D" uid="uid://bg3kcyshr80g3" path="res://scene/breakable/_sprite/corpo_sign.png" id="6_c626w"]
-[ext_resource type="PackedScene" uid="uid://3g260lfawu3v" path="res://scene/breakable/variant/field_painting.tscn" id="7_y7cf5"]
-[ext_resource type="PackedScene" uid="uid://c8me3cqq5rboe" path="res://scene/breakable/variant/desk_plant.tscn" id="8_1eypv"]
-[ext_resource type="PackedScene" uid="uid://b6688k8d26ed0" path="res://scene/breakable/variant/front_desk.tscn" id="8_c626w"]
-[ext_resource type="PackedScene" uid="uid://dgq0b5mw30feq" path="res://scene/breakable/variant/flower_vase.tscn" id="9_fp8jq"]
-[ext_resource type="PackedScene" uid="uid://vcnest3lnrmr" path="res://scene/breakable/variant/display_table.tscn" id="9_rj6ve"]
-[ext_resource type="PackedScene" uid="uid://66wq3oym4hf2" path="res://scene/breakable/variant/trophy.tscn" id="12_gb3nm"]
+[ext_resource type="Script" uid="uid://c5se88ib2d7r6" path="res://scene/game/level/_script/level.gd" id="1_rj6ve"]
+[ext_resource type="Texture2D" uid="uid://ce42yyk7c8tpy" path="res://scene/game/level/_sprite/fancy_wallpaper.png" id="2_y7cf5"]
+[ext_resource type="PackedScene" uid="uid://dmi8k7udlrv4h" path="res://scene/breakable/variant/boss_portrait.tscn" id="3_4eh0j"]
+[ext_resource type="Script" uid="uid://gx7g3wipt60j" path="res://scene/game/level/_script/door.gd" id="3_addft"]
+[ext_resource type="PackedScene" uid="uid://w6qo67eq3l6f" path="res://scene/breakable/variant/chandalier.tscn" id="4_addft"]
+[ext_resource type="Texture2D" uid="uid://dphaa0j35t6co" path="res://scene/game/level/_sprite/door.png" id="4_d63hg"]
+[ext_resource type="Script" uid="uid://dotau5n7sbphl" path="res://scene/breakable/_script/breakable.gd" id="4_ukr1r"]
+[ext_resource type="PackedScene" uid="uid://c2fxnc1arbv5n" path="res://scene/breakable/variant/laptop.tscn" id="7_l3mwc"]
+[ext_resource type="PackedScene" uid="uid://dteqdyryw1hpt" path="res://scene/breakable/variant/fern.tscn" id="8_6rtku"]
+[ext_resource type="PackedScene" uid="uid://c3qfp1ywmg54t" path="res://scene/breakable/variant/fancy_phone.tscn" id="9_d63hg"]
+[ext_resource type="PackedScene" uid="uid://c7ock3v48vgc3" path="res://scene/breakable/variant/side_table.tscn" id="10_2xhrh"]
+[ext_resource type="Texture2D" uid="uid://b6e4alctc8ok0" path="res://scene/game/level/_sprite/bust.png" id="10_fp8jq"]
+[ext_resource type="PackedScene" uid="uid://b7tbanbnllr1e" path="res://scene/breakable/variant/boss_desk.tscn" id="11_dj3wg"]
+[ext_resource type="Shader" uid="uid://7aqs7omij0s" path="res://scene/breakable/breakable.gdshader" id="11_retiy"]
+[ext_resource type="PackedScene" uid="uid://bu2xa5lwcswsl" path="res://scene/breakable/variant/safe.tscn" id="12_l3mwc"]
+[ext_resource type="PackedScene" uid="uid://xwqit24q67rq" path="res://scene/player/player.tscn" id="14_te368"]
+[ext_resource type="AudioStream" uid="uid://c5t8aih1fn5sn" path="res://audio/thud.ogg" id="15_ib1mh"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3tlyc"]
-shader = ExtResource("1_xtmdh")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0nkex"]
+size = Vector2(100, 200)
 
-[sub_resource type="Animation" id="Animation_5pf0g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jxey3"]
+shader = ExtResource("11_retiy")
+
+[sub_resource type="Animation" id="Animation_c626w"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -35,7 +39,7 @@ tracks/0/keys = {
 "values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_hqu0x"]
+[sub_resource type="Animation" id="Animation_rj6ve"]
 resource_name = "disintegrate"
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -50,220 +54,149 @@ tracks/0/keys = {
 "values": [0.0, 1.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6trw1"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l3mwc"]
 _data = {
-&"RESET": SubResource("Animation_5pf0g"),
-&"disintegrate": SubResource("Animation_hqu0x")
+&"RESET": SubResource("Animation_c626w"),
+&"disintegrate": SubResource("Animation_rj6ve")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rj6ve"]
-shader = ExtResource("1_xtmdh")
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ex5yn"]
+distance = 126.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_48l0d"]
-size = Vector2(4371, 252)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jmxq6"]
+distance = 23.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7cf5"]
-size = Vector2(120, 20)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_xtmdh"]
-radius = 30.0
-
-[node name="BossOffice" type="Node2D" unique_id=315354771]
+[node name="Boss\'s Office" type="Node2D" unique_id=315354771]
 visibility_layer = 3
+script = ExtResource("1_rj6ve")
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=997588572]
-offset_left = -2868.0
-offset_top = -416.0
-offset_right = 1542.0
-offset_bottom = 263.0
-color = Color(0.76309997, 0.67859995, 0.78, 1)
+[node name="Background" type="Sprite2D" parent="." unique_id=524321556]
+texture_repeat = 2
+position = Vector2(323.5, -62.00001)
+texture = ExtResource("2_y7cf5")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
 
-[node name="Desk" parent="." unique_id=1992117146 instance=ExtResource("1_4eh0j")]
-position = Vector2(-7, 97)
-max_contacts_reported = 5
+[node name="BossPortrait" parent="." unique_id=721136006 instance=ExtResource("3_4eh0j")]
+position = Vector2(520, -87)
 
-[node name="FieldPainting" parent="." unique_id=583819275 instance=ExtResource("7_y7cf5")]
-position = Vector2(106, -47)
-collision_layer = 2
+[node name="Chandalier" parent="." unique_id=2020435789 instance=ExtResource("4_addft")]
+position = Vector2(251, -227)
 
-[node name="WelcomeSign" type="RigidBody2D" parent="." unique_id=1478266046]
+[node name="Door" type="Area2D" parent="." unique_id=1972163629]
+position = Vector2(1, 3.0000038)
+script = ExtResource("3_addft")
+next_level = "Annex"
+spawn_position = 2170.0
+metadata/_custom_type_script = "uid://gx7g3wipt60j"
+
+[node name="Sprite2D" type="Sprite2D" parent="Door" unique_id=2121590132]
+position = Vector2(-6, 0)
+texture = ExtResource("4_d63hg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=206566211]
+position = Vector2(-6, 0)
+shape = SubResource("RectangleShape2D_0nkex")
+
+[node name="Fern" parent="." unique_id=889230814 instance=ExtResource("8_6rtku")]
+position = Vector2(-205, 134)
+
+[node name="Laptop" parent="." unique_id=149801188 instance=ExtResource("7_l3mwc")]
+position = Vector2(540, 11)
+
+[node name="FancyPhone" parent="." unique_id=1032949255 instance=ExtResource("9_d63hg")]
+position = Vector2(458, 11)
+
+[node name="SideTable" parent="." unique_id=1356254030 instance=ExtResource("10_2xhrh")]
+position = Vector2(858, 134)
+
+[node name="BossDesk" parent="." unique_id=519478377 instance=ExtResource("11_dj3wg")]
+position = Vector2(525, 137)
+
+[node name="Safe" parent="." unique_id=1167025082 instance=ExtResource("12_l3mwc")]
+position = Vector2(237, 137)
+
+[node name="Bust" type="RigidBody2D" parent="." unique_id=1384291743]
 visibility_layer = 3
-material = SubResource("ShaderMaterial_3tlyc")
-position = Vector2(-439, -124)
-collision_layer = 2
+material = SubResource("ShaderMaterial_jxey3")
+position = Vector2(858, 44)
+collision_layer = 3
 collision_mask = 2
+mass = 15.318
 center_of_mass_mode = 1
-script = ExtResource("2_y7cf5")
-melt_speed = 0.205
-breakable_name = &"welcome sign"
-floating = true
-total_value = 100
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("4_ukr1r")
+polygon_scale = 1.0
+melt_scale = 0.65
+melt_speed = 0.171
+destruction_threshold = 0.131
+breakable_name = &"bust"
+total_value = 250
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
-[node name="Sprite2D" type="Sprite2D" parent="WelcomeSign" unique_id=152936878]
-position = Vector2(5, 68)
-texture = ExtResource("5_jxey3")
+[node name="Sprite2D" type="Sprite2D" parent="Bust" unique_id=1926546517]
+position = Vector2(-2, -15)
+texture = ExtResource("10_fp8jq")
 
-[node name="PolygonMask" type="Polygon2D" parent="WelcomeSign" unique_id=1564304167]
+[node name="PolygonMask" type="Polygon2D" parent="Bust" unique_id=1739246866]
 visibility_layer = 2
-color = Color(0.34458897, 0.2254604, 0.5018591, 1)
-polygon = PackedVector2Array(-117.95323, 29.697758, -117.95097, 28.690739, -117.948685, 27.683773, -117.94635, 26.676857, -117.94398, 25.66999, -117.94157, 24.663177, -117.939125, 23.656418, -117.936646, 22.649712, -117.93413, 21.643059, -117.93158, 20.63646, -117.92899, 19.629913, -117.926384, 18.62342, -117.923744, 17.616985, -117.921074, 16.610603, -117.91837, 15.604279, -117.91564, 14.598011, -117.91289, 13.591797, -117.91011, 12.58564, -117.90731, 11.57954, -117.90449, 10.573494, -117.901634, 9.567509, -117.898766, 8.561577, -117.89588, 7.555702, -117.89297, 6.549885, -117.890045, 5.5441246, -117.8871, 4.5384216, -117.88414, 3.5327759, -117.88116, 2.5271835, -117.87817, 1.5216446, -117.87516, 0.5161667, -117.87215, -0.48925018, -117.86911, -1.4946136, -117.866066, -2.4999237, -117.863014, -3.5051804, -117.85995, -4.510376, -117.85688, -5.515518, -117.8538, -6.520607, -117.73046, -46.682953, -58.48629, -46.873802, -57.480453, -46.87702, -56.474556, -46.880226, -55.468594, -46.883415, -54.462566, -46.88658, -53.456474, -46.88974, -52.450317, -46.892868, -51.444096, -46.89598, -50.43781, -46.89907, -49.431454, -46.902138, -48.425037, -46.905174, -47.418556, -46.908188, -46.41201, -46.91118, -45.4054, -46.91414, -44.398727, -46.91707, -43.391987, -46.919968, -42.385185, -46.922836, -41.37832, -46.925674, -40.37139, -46.928474, -39.3644, -46.931244, -38.357346, -46.933975, -37.35023, -46.93666, -36.343056, -46.939316, -35.33582, -46.941925, -34.32852, -46.944496, -33.321163, -46.94702, -32.31375, -46.94951, -31.306278, -46.951942, -30.298748, -46.95433, -29.29116, -46.956673, -28.28352, -46.95897, -27.275826, -46.961205, -26.268074, -46.963394, -25.260275, -46.965538, -24.252422, -46.96762, -23.244518, -46.969643, -22.236567, -46.97162, -21.228567, -46.973526, -20.220522, -46.97538, -19.21243, -46.977173, -18.204294, -46.978912, -17.196115, -46.980583, -16.187897, -46.982185, -15.179638, -46.983734, -14.171341, -46.985214, -13.163008, -46.986626, -12.154638, -46.98797, -11.146236, -46.98925, -10.137802, -46.990463, -9.129339, -46.9916, -8.120847, -46.99267, -7.1123276, -46.993668, -6.1037846, -46.9946, -5.0952177, -46.995453, -4.08663, -46.99624, -3.078022, -46.99695, -2.069398, -46.99759, -1.0607572, -46.998154, -0.052103043, -46.998642, 0.956563, -46.999054, 1.9652386, -46.999397, 2.973922, -46.999657, 3.9826114, -46.999847, 4.9913044, -46.99996, 6, -47, 7.0086956, -46.99996, 8.017388, -46.999847, 9.026078, -46.999657, 10.034761, -46.999397, 11.043437, -46.999054, 12.052103, -46.998642, 13.060757, -46.998154, 14.069398, -46.99759, 15.078022, -46.99695, 16.08663, -46.99624, 17.095219, -46.995453, 18.103785, -46.9946, 19.112328, -46.993668, 20.120846, -46.99267, 21.12934, -46.9916, 22.137802, -46.990463, 23.146236, -46.98925, 24.154638, -46.98797, 25.163008, -46.986626, 26.17134, -46.985214, 27.179638, -46.983734, 28.187897, -46.982185, 29.196115, -46.980583, 30.204294, -46.978912, 31.21243, -46.977173, 32.22052, -46.97538, 33.22857, -46.973526, 34.236565, -46.97162, 35.24452, -46.969643, 36.252422, -46.96762, 37.260277, -46.965538, 38.268074, -46.963394, 39.275826, -46.961205, 40.28352, -46.95897, 41.29116, -46.956673, 42.298748, -46.95433, 43.30628, -46.951942, 44.31375, -46.94951, 45.321163, -46.94702, 46.32852, -46.944496, 47.33582, -46.941925, 48.343056, -46.939316, 49.35023, -46.93666, 50.357346, -46.933975, 51.3644, -46.931244, 52.37139, -46.928474, 53.37832, -46.925674, 54.385185, -46.922836, 55.391987, -46.919968, 56.398727, -46.91707, 57.4054, -46.91414, 58.41201, -46.91118, 59.418556, -46.908188, 60.425037, -46.905174, 61.431454, -46.902138, 62.43781, -46.89907, 63.444096, -46.89598, 64.45032, -46.892868, 65.456474, -46.88974, 66.46257, -46.88658, 67.4686, -46.883415, 68.474556, -46.880226, 69.48045, -46.87702, 70.48629, -46.873802, 130.73322, -46.68, 130.8526, -7.52256, 130.85565, -6.51754, 130.8587, -5.512459, 130.86176, -4.507324, 130.86479, -3.5021362, 130.86781, -2.4968948, 130.87082, -1.4915924, 130.87383, -0.4862442, 130.87682, 0.51916504, 130.87979, 1.5246277, 130.88275, 2.5301514, 130.88568, 3.5357285, 130.88861, 4.541359, 130.89154, 5.547043, 130.89442, 6.552788, 130.89731, 7.558586, 130.90016, 8.564438, 130.90298, 9.570351, 130.9058, 10.576313, 130.9086, 11.582336, 130.91138, 12.588413, 130.91412, 13.594547, 130.91684, 14.600735, 130.91953, 15.606976, 130.9222, 16.613274, 130.92484, 17.619625, 130.92744, 18.62603, 130.93002, 19.632492, 130.93257, 20.639008, 130.93509, 21.645573, 130.93756, 22.652195, 130.94002, 23.658867, 130.94243, 24.665588, 130.9448, 25.672367, 130.94714, 26.679192, 130.94945, 27.68607, 130.9517, 28.692997, 130.95393, 29.699974, -117.95323, 29.697758)
+color = Color(0.14898358, 0.23302162, 0.4726555, 1)
+polygon = PackedVector2Array(-38, 8, -37, -33, -36, -47, -35, -59, -31, -81, -27, -88, -26, -89, -22, -89, 9, -77, 14, -73, 19, -68, 20, -66, 24, -57, 26, -50, 31, 8, 31, 11, 29, 13, -36, 13, -38, 11, -38, 8)
 
-[node name="PolygonCollision" type="CollisionPolygon2D" parent="WelcomeSign" unique_id=895287362]
+[node name="PolygonCollision" type="CollisionPolygon2D" parent="Bust" unique_id=1535567895]
 self_modulate = Color(1, 0, 0, 0.5019608)
-polygon = PackedVector2Array(-117.95323, 29.697758, -117.95097, 28.690739, -117.948685, 27.683773, -117.94635, 26.676857, -117.94398, 25.66999, -117.94157, 24.663177, -117.939125, 23.656418, -117.936646, 22.649712, -117.93413, 21.643059, -117.93158, 20.63646, -117.92899, 19.629913, -117.926384, 18.62342, -117.923744, 17.616985, -117.921074, 16.610603, -117.91837, 15.604279, -117.91564, 14.598011, -117.91289, 13.591797, -117.91011, 12.58564, -117.90731, 11.57954, -117.90449, 10.573494, -117.901634, 9.567509, -117.898766, 8.561577, -117.89588, 7.555702, -117.89297, 6.549885, -117.890045, 5.5441246, -117.8871, 4.5384216, -117.88414, 3.5327759, -117.88116, 2.5271835, -117.87817, 1.5216446, -117.87516, 0.5161667, -117.87215, -0.48925018, -117.86911, -1.4946136, -117.866066, -2.4999237, -117.863014, -3.5051804, -117.85995, -4.510376, -117.85688, -5.515518, -117.8538, -6.520607, -117.73046, -46.682953, -58.48629, -46.873802, -57.480453, -46.87702, -56.474556, -46.880226, -55.468594, -46.883415, -54.462566, -46.88658, -53.456474, -46.88974, -52.450317, -46.892868, -51.444096, -46.89598, -50.43781, -46.89907, -49.431454, -46.902138, -48.425037, -46.905174, -47.418556, -46.908188, -46.41201, -46.91118, -45.4054, -46.91414, -44.398727, -46.91707, -43.391987, -46.919968, -42.385185, -46.922836, -41.37832, -46.925674, -40.37139, -46.928474, -39.3644, -46.931244, -38.357346, -46.933975, -37.35023, -46.93666, -36.343056, -46.939316, -35.33582, -46.941925, -34.32852, -46.944496, -33.321163, -46.94702, -32.31375, -46.94951, -31.306278, -46.951942, -30.298748, -46.95433, -29.29116, -46.956673, -28.28352, -46.95897, -27.275826, -46.961205, -26.268074, -46.963394, -25.260275, -46.965538, -24.252422, -46.96762, -23.244518, -46.969643, -22.236567, -46.97162, -21.228567, -46.973526, -20.220522, -46.97538, -19.21243, -46.977173, -18.204294, -46.978912, -17.196115, -46.980583, -16.187897, -46.982185, -15.179638, -46.983734, -14.171341, -46.985214, -13.163008, -46.986626, -12.154638, -46.98797, -11.146236, -46.98925, -10.137802, -46.990463, -9.129339, -46.9916, -8.120847, -46.99267, -7.1123276, -46.993668, -6.1037846, -46.9946, -5.0952177, -46.995453, -4.08663, -46.99624, -3.078022, -46.99695, -2.069398, -46.99759, -1.0607572, -46.998154, -0.052103043, -46.998642, 0.956563, -46.999054, 1.9652386, -46.999397, 2.973922, -46.999657, 3.9826114, -46.999847, 4.9913044, -46.99996, 6, -47, 7.0086956, -46.99996, 8.017388, -46.999847, 9.026078, -46.999657, 10.034761, -46.999397, 11.043437, -46.999054, 12.052103, -46.998642, 13.060757, -46.998154, 14.069398, -46.99759, 15.078022, -46.99695, 16.08663, -46.99624, 17.095219, -46.995453, 18.103785, -46.9946, 19.112328, -46.993668, 20.120846, -46.99267, 21.12934, -46.9916, 22.137802, -46.990463, 23.146236, -46.98925, 24.154638, -46.98797, 25.163008, -46.986626, 26.17134, -46.985214, 27.179638, -46.983734, 28.187897, -46.982185, 29.196115, -46.980583, 30.204294, -46.978912, 31.21243, -46.977173, 32.22052, -46.97538, 33.22857, -46.973526, 34.236565, -46.97162, 35.24452, -46.969643, 36.252422, -46.96762, 37.260277, -46.965538, 38.268074, -46.963394, 39.275826, -46.961205, 40.28352, -46.95897, 41.29116, -46.956673, 42.298748, -46.95433, 43.30628, -46.951942, 44.31375, -46.94951, 45.321163, -46.94702, 46.32852, -46.944496, 47.33582, -46.941925, 48.343056, -46.939316, 49.35023, -46.93666, 50.357346, -46.933975, 51.3644, -46.931244, 52.37139, -46.928474, 53.37832, -46.925674, 54.385185, -46.922836, 55.391987, -46.919968, 56.398727, -46.91707, 57.4054, -46.91414, 58.41201, -46.91118, 59.418556, -46.908188, 60.425037, -46.905174, 61.431454, -46.902138, 62.43781, -46.89907, 63.444096, -46.89598, 64.45032, -46.892868, 65.456474, -46.88974, 66.46257, -46.88658, 67.4686, -46.883415, 68.474556, -46.880226, 69.48045, -46.87702, 70.48629, -46.873802, 130.73322, -46.68, 130.8526, -7.52256, 130.85565, -6.51754, 130.8587, -5.512459, 130.86176, -4.507324, 130.86479, -3.5021362, 130.86781, -2.4968948, 130.87082, -1.4915924, 130.87383, -0.4862442, 130.87682, 0.51916504, 130.87979, 1.5246277, 130.88275, 2.5301514, 130.88568, 3.5357285, 130.88861, 4.541359, 130.89154, 5.547043, 130.89442, 6.552788, 130.89731, 7.558586, 130.90016, 8.564438, 130.90298, 9.570351, 130.9058, 10.576313, 130.9086, 11.582336, 130.91138, 12.588413, 130.91412, 13.594547, 130.91684, 14.600735, 130.91953, 15.606976, 130.9222, 16.613274, 130.92484, 17.619625, 130.92744, 18.62603, 130.93002, 19.632492, 130.93257, 20.639008, 130.93509, 21.645573, 130.93756, 22.652195, 130.94002, 23.658867, 130.94243, 24.665588, 130.9448, 25.672367, 130.94714, 26.679192, 130.94945, 27.68607, 130.9517, 28.692997, 130.95393, 29.699974, -117.95323, 29.697758)
+polygon = PackedVector2Array(-38, 8, -37, -33, -36, -47, -35, -59, -31, -81, -27, -88, -26, -89, -22, -89, 9, -77, 14, -73, 19, -68, 20, -66, 24, -57, 26, -50, 31, 8, 31, 11, 29, 13, -36, 13, -38, 11, -38, 8)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="WelcomeSign" unique_id=2038253308]
-libraries/ = SubResource("AnimationLibrary_6trw1")
-
-[node name="CorpoSign" type="RigidBody2D" parent="." unique_id=1939287484]
-visibility_layer = 3
-material = SubResource("ShaderMaterial_3tlyc")
-position = Vector2(495, -103)
-collision_layer = 2
-collision_mask = 2
-center_of_mass_mode = 1
-script = ExtResource("2_y7cf5")
-melt_speed = 0.095
-breakable_name = &"corpo sign"
-floating = true
-total_value = 15
-metadata/_custom_type_script = "uid://dotau5n7sbphl"
-
-[node name="Sprite2D" type="Sprite2D" parent="CorpoSign" unique_id=115547747]
-position = Vector2(5, 37)
-texture = ExtResource("6_c626w")
-
-[node name="PolygonMask" type="Polygon2D" parent="CorpoSign" unique_id=1750319620]
-visibility_layer = 2
-color = Color(0.34458897, 0.2254604, 0.5018591, 1)
-polygon = PackedVector2Array(-34, 38, -33.999672, 36.97437, -33.998688, 35.948784, -33.997055, 34.9233, -33.99478, 33.897972, -33.991882, 32.872837, -33.988373, 31.847942, -33.984272, 30.823336, -33.979603, 29.799057, -33.974392, 28.77514, -33.968662, 27.751625, -33.96245, 26.728539, -33.95578, 25.705914, -33.948685, 24.683773, -33.39392, -53.919144, -32.385334, -53.922775, -31.376652, -53.926353, -30.367863, -53.92988, -29.358978, -53.933342, -28.349995, -53.936752, -27.340912, -53.940094, -26.331734, -53.943375, -25.322462, -53.94658, -24.313095, -53.949722, -23.303637, -53.95279, -22.294086, -53.95578, -21.284447, -53.958694, -20.274721, -53.961525, -19.26491, -53.96427, -18.255016, -53.966934, -17.24504, -53.969513, -16.23499, -53.972, -15.224859, -53.97439, -14.214657, -53.976692, -13.204384, -53.97889, -12.194042, -53.980995, -11.183636, -53.982994, -10.173168, -53.984894, -9.162641, -53.986687, -8.152058, -53.988373, -7.1414213, -53.989952, -6.1307364, -53.991417, -5.1200056, -53.992775, -4.109233, -53.99402, -3.098421, -53.995148, -2.087574, -53.996155, -1.0766964, -53.997055, -0.06579113, -53.997833, 0.9451375, -53.998497, 1.9560862, -53.99904, 2.9670508, -53.99946, 3.9780273, -53.999756, 4.989012, -53.99994, 6, -54, 7.010988, -53.99994, 8.021973, -53.999756, 9.032949, -53.99946, 10.043914, -53.99904, 11.054863, -53.998497, 12.065791, -53.997833, 13.076696, -53.997055, 14.087574, -53.996155, 15.098421, -53.995148, 16.109234, -53.99402, 17.120007, -53.992775, 18.130737, -53.991417, 19.141422, -53.989952, 20.152058, -53.988373, 21.16264, -53.986687, 22.173168, -53.984894, 23.183636, -53.982994, 24.194042, -53.980995, 25.204384, -53.97889, 26.214657, -53.976692, 27.22486, -53.97439, 28.23499, -53.972, 29.24504, -53.969513, 30.255016, -53.966934, 31.26491, -53.96427, 32.27472, -53.961525, 33.284447, -53.958694, 34.294086, -53.95578, 35.303635, -53.95279, 36.313095, -53.949722, 37.322464, -53.94658, 37.960346, 28.72119, 37.968277, 29.750122, 37.97544, 30.77974, 37.98178, 31.809978, 37.987244, 32.840767, 37.991776, 33.87203, 37.99535, 34.903675, 37.997925, 35.93562, 37.99948, 36.96776, 38, 38, 37.99948, 39.03224, 37.997925, 40.06438, 37.99535, 41.096325, 37.991776, 42.12797, 37.987244, 43.159233, 37.98178, 44.19002, 37.97544, 45.22026, 37.968277, 46.249878, 8.242536, 46.970142, 7.124035, 46.99228, 6, 47, 4.875965, 46.99228, 3.7574644, 46.970142, -33.979603, 46.200943, -33.984272, 45.176662, -33.988373, 44.152058, -33.991882, 43.127163, -33.99478, 42.102028, -33.997055, 41.0767, -33.998688, 40.051216, -33.999672, 39.02563, -34, 38)
-
-[node name="PolygonCollision" type="CollisionPolygon2D" parent="CorpoSign" unique_id=1260175856]
-self_modulate = Color(1, 0, 0, 0.5019608)
-polygon = PackedVector2Array(-34, 38, -33.999672, 36.97437, -33.998688, 35.948784, -33.997055, 34.9233, -33.99478, 33.897972, -33.991882, 32.872837, -33.988373, 31.847942, -33.984272, 30.823336, -33.979603, 29.799057, -33.974392, 28.77514, -33.968662, 27.751625, -33.96245, 26.728539, -33.95578, 25.705914, -33.948685, 24.683773, -33.39392, -53.919144, -32.385334, -53.922775, -31.376652, -53.926353, -30.367863, -53.92988, -29.358978, -53.933342, -28.349995, -53.936752, -27.340912, -53.940094, -26.331734, -53.943375, -25.322462, -53.94658, -24.313095, -53.949722, -23.303637, -53.95279, -22.294086, -53.95578, -21.284447, -53.958694, -20.274721, -53.961525, -19.26491, -53.96427, -18.255016, -53.966934, -17.24504, -53.969513, -16.23499, -53.972, -15.224859, -53.97439, -14.214657, -53.976692, -13.204384, -53.97889, -12.194042, -53.980995, -11.183636, -53.982994, -10.173168, -53.984894, -9.162641, -53.986687, -8.152058, -53.988373, -7.1414213, -53.989952, -6.1307364, -53.991417, -5.1200056, -53.992775, -4.109233, -53.99402, -3.098421, -53.995148, -2.087574, -53.996155, -1.0766964, -53.997055, -0.06579113, -53.997833, 0.9451375, -53.998497, 1.9560862, -53.99904, 2.9670508, -53.99946, 3.9780273, -53.999756, 4.989012, -53.99994, 6, -54, 7.010988, -53.99994, 8.021973, -53.999756, 9.032949, -53.99946, 10.043914, -53.99904, 11.054863, -53.998497, 12.065791, -53.997833, 13.076696, -53.997055, 14.087574, -53.996155, 15.098421, -53.995148, 16.109234, -53.99402, 17.120007, -53.992775, 18.130737, -53.991417, 19.141422, -53.989952, 20.152058, -53.988373, 21.16264, -53.986687, 22.173168, -53.984894, 23.183636, -53.982994, 24.194042, -53.980995, 25.204384, -53.97889, 26.214657, -53.976692, 27.22486, -53.97439, 28.23499, -53.972, 29.24504, -53.969513, 30.255016, -53.966934, 31.26491, -53.96427, 32.27472, -53.961525, 33.284447, -53.958694, 34.294086, -53.95578, 35.303635, -53.95279, 36.313095, -53.949722, 37.322464, -53.94658, 37.960346, 28.72119, 37.968277, 29.750122, 37.97544, 30.77974, 37.98178, 31.809978, 37.987244, 32.840767, 37.991776, 33.87203, 37.99535, 34.903675, 37.997925, 35.93562, 37.99948, 36.96776, 38, 38, 37.99948, 39.03224, 37.997925, 40.06438, 37.99535, 41.096325, 37.991776, 42.12797, 37.987244, 43.159233, 37.98178, 44.19002, 37.97544, 45.22026, 37.968277, 46.249878, 8.242536, 46.970142, 7.124035, 46.99228, 6, 47, 4.875965, 46.99228, 3.7574644, 46.970142, -33.979603, 46.200943, -33.984272, 45.176662, -33.988373, 44.152058, -33.991882, 43.127163, -33.99478, 42.102028, -33.997055, 41.0767, -33.998688, 40.051216, -33.999672, 39.02563, -34, 38)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CorpoSign" unique_id=1396979051]
-libraries/ = SubResource("AnimationLibrary_6trw1")
-
-[node name="Computer" parent="." unique_id=1035692001 instance=ExtResource("2_xtmdh")]
-material = SubResource("ShaderMaterial_rj6ve")
-position = Vector2(-7, 41)
-melt_speed = 0.206
-
-[node name="DeskChair" parent="." unique_id=1853256171 instance=ExtResource("3_y7cf5")]
-position = Vector2(135, 129)
-
-[node name="Desk2" parent="." unique_id=286593890 instance=ExtResource("1_4eh0j")]
-position = Vector2(360, 97)
-max_contacts_reported = 5
-
-[node name="Computer2" parent="." unique_id=1849913005 instance=ExtResource("2_xtmdh")]
-material = SubResource("ShaderMaterial_rj6ve")
-position = Vector2(360, 41)
-
-[node name="DeskChair2" parent="." unique_id=90451635 instance=ExtResource("3_y7cf5")]
-position = Vector2(502, 129)
-
-[node name="DeskChair3" parent="." unique_id=991153025 instance=ExtResource("3_y7cf5")]
-position = Vector2(880, 129)
-
-[node name="Desk3" parent="." unique_id=937879318 instance=ExtResource("1_4eh0j")]
-position = Vector2(689, 97)
-max_contacts_reported = 5
-
-[node name="DisplayTable" parent="." unique_id=48183734 instance=ExtResource("9_rj6ve")]
-position = Vector2(1184, 97)
-
-[node name="Computer3" parent="." unique_id=272255763 instance=ExtResource("2_xtmdh")]
-material = SubResource("ShaderMaterial_rj6ve")
-position = Vector2(689, 41)
-
-[node name="Front Desk" parent="." unique_id=681868293 instance=ExtResource("8_c626w")]
-position = Vector2(-427, 81)
-
-[node name="DeskPlant" parent="." unique_id=117253593 instance=ExtResource("8_1eypv")]
-position = Vector2(-466, 31)
-mass = 1.501
-melt_speed = 0.169
-breakable_name = &"Desk Plant"
-total_value = 15
-
-[node name="DeskPlant2" parent="." unique_id=700641751 instance=ExtResource("8_1eypv")]
-position = Vector2(624, 45)
-mass = 1.501
-melt_speed = 0.169
-breakable_name = &"Desk Plant"
-total_value = 15
-
-[node name="Trophy" parent="." unique_id=490037912 instance=ExtResource("12_gb3nm")]
-position = Vector2(1177, 48)
-
-[node name="Trophy2" parent="." unique_id=827172149 instance=ExtResource("12_gb3nm")]
-position = Vector2(1227, 48)
-
-[node name="Trophy3" parent="." unique_id=1369639215 instance=ExtResource("12_gb3nm")]
-position = Vector2(1277, 48)
-
-[node name="FlowerVase" parent="." unique_id=1686354315 instance=ExtResource("9_fp8jq")]
-position = Vector2(-408, 31)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Bust" unique_id=1943068730]
+libraries/ = SubResource("AnimationLibrary_l3mwc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1867895329]
 collision_layer = 3
-collision_mask = 0
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=210589125]
-position = Vector2(-666.5, 259)
-shape = SubResource("RectangleShape2D_48l0d")
+position = Vector2(-28.5, 259)
+shape = SubResource("WorldBoundaryShape2D_ex5yn")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=161149970]
-position = Vector2(-1017, 66)
-collision_layer = 0
-script = ExtResource("3_76tt0")
-
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1468565858]
-position = Vector2(393, -66)
-drag_vertical_enabled = true
-drag_top_margin = 1.0
-drag_bottom_margin = 1.0
-
-[node name="Icon" type="Sprite2D" parent="CharacterBody2D" unique_id=1174992679]
-texture = ExtResource("2_vx6a1")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1796914344]
-position = Vector2(1, 57)
-shape = SubResource("RectangleShape2D_y7cf5")
-
-[node name="Breaker" type="RayCast2D" parent="CharacterBody2D" unique_id=1549368725]
-target_position = Vector2(22.15, 0)
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1950700214]
+collision_layer = 3
 collision_mask = 3
-script = ExtResource("4_48l0d")
 
-[node name="BreakerArea" type="Area2D" parent="CharacterBody2D/Breaker" unique_id=810517201]
-collision_mask = 3
-monitoring = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=999609645]
+position = Vector2(0, -549)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_ex5yn")
 
-[node name="CollisionPolygon2D" type="CollisionShape2D" parent="CharacterBody2D/Breaker/BreakerArea" unique_id=1385320523]
-shape = SubResource("CircleShape2D_xtmdh")
-
-[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/Breaker/BreakerArea/CollisionPolygon2D" unique_id=2133123374]
-visible = false
-offset_left = -21.0
-offset_top = -18.0
-offset_right = 19.0
-offset_bottom = 22.0
-color = Color(0.17254902, 1, 1, 1)
-
-[node name="BreakerLine" type="Line2D" parent="CharacterBody2D/Breaker" unique_id=1795139777]
-points = PackedVector2Array(0, 0, 100, 0)
-width = 30.0
-default_color = Color(1, 0, 0, 0.5176471)
-begin_cap_mode = 1
-end_cap_mode = 2
+[node name="Player" parent="." unique_id=714642977 groups=["player"] instance=ExtResource("14_te368")]
+position = Vector2(-37, 66)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=298898158]
-offset_left = -2864.0
+offset_left = -316.0
 offset_top = 131.0
-offset_right = 1528.0
-offset_bottom = 316.0
-color = Color(0.3, 0.162, 0.16890003, 1)
+offset_right = 964.0
+offset_bottom = 298.0
+color = Color(0.3, 0.19500001, 0.20025003, 1)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1521230575]
+position = Vector2(1256, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1658620740]
+position = Vector2(-1599, 0)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_jmxq6")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=232249157]
+position = Vector2(42, 0)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=532715613]
+position = Vector2(945, 2)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_jmxq6")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=74449850]
+stream = ExtResource("15_ib1mh")

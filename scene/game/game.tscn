@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://co4vwason4dtf"]
 
 [ext_resource type="Script" uid="uid://drggo44c81clk" path="res://scene/game/_script/game.gd" id="1_l2vx3"]
+[ext_resource type="PackedScene" uid="uid://0j3eegy6x8tg" path="res://scene/game/level/boss_office.tscn" id="2_8u7u6"]
 [ext_resource type="PackedScene" uid="uid://bnl5u56wr7333" path="res://scene/game/level/annex.scn" id="2_c7fbu"]
 [ext_resource type="PackedScene" uid="uid://c0djspew72bmq" path="res://scene/game/level/conference_room.scn" id="2_cirq1"]
 [ext_resource type="Script" uid="uid://b4nc6ycebwrkl" path="res://scene/ui/_script/money_counter.gd" id="2_l2vx3"]
@@ -46,7 +47,9 @@ canvas_cull_mask = 4294966273
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="Annex" parent="LevelViewportContainer/LevelViewport" unique_id=315354771 instance=ExtResource("2_c7fbu")]
+[node name="Boss\'s Office" parent="LevelViewportContainer/LevelViewport" unique_id=315354771 instance=ExtResource("2_8u7u6")]
+
+[node name="Annex" parent="LevelViewportContainer/LevelViewport" unique_id=1486578983 instance=ExtResource("2_c7fbu")]
 
 [node name="Conference Room" parent="LevelViewportContainer/LevelViewport" unique_id=1534552620 instance=ExtResource("2_cirq1")]
 
@@ -107,3 +110,4 @@ script = ExtResource("6_0tn4t")
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2040768645]
 stream = ExtResource("25_xx4si")
 volume_db = -4.588
+autoplay = true

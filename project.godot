@@ -260,7 +260,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 [physics]
 
 3d/physics_engine="Jolt Physics"
-2d/default_linear_damp=2.155
+2d/default_linear_damp=5.0
 2d/default_angular_damp=5.0
 
 [rendering]
