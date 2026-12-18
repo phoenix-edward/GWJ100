@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://xm4dkok4fttk"]
+
+[ext_resource type="Script" uid="uid://snk3yu1iour7" path="res://scene/breakable/_script/cash_emoter.gd" id="1_7j8sj"]
+
+[sub_resource type="Animation" id="Animation_f8yer"]
+resource_name = "Claim"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -64)]
+}
+
+[sub_resource type="Animation" id="Animation_7j8sj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7j8sj"]
+_data = {
+&"Claim": SubResource("Animation_f8yer"),
+&"RESET": SubResource("Animation_7j8sj")
+}
+
+[node name="CashEmoter" type="Node2D" unique_id=827025339]
+script = ExtResource("1_7j8sj")
+
+[node name="Label" type="Label" parent="." unique_id=1983958733]
+offset_right = 40.0
+offset_bottom = 45.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "$"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1870963703]
+libraries/ = SubResource("AnimationLibrary_7j8sj")

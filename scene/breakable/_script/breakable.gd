@@ -8,6 +8,7 @@ const SPRITE_MATERIAL: ShaderMaterial = preload("res://scene/breakable/_material
 const CHEAP_AUDIO: AudioStream = preload("res://audio/cheap.ogg")
 const AVEERAGE_AUDIO: AudioStream = preload("res://audio/average.ogg")
 const RICH_AUDIO: AudioStream = preload("res://audio/rich.ogg")
+const CASH_EMOTER_SCENE: PackedScene = preload("res://scene/breakable/_packed_scene/cash_emoter.tscn")
 
 
 @export
@@ -157,6 +158,8 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 				new_breakable.assign_polygon(new_polygon)
 		
 	else:
+		if (top_breakable and not top_breakable.queued_for_destruction) or (not top_breakable and not queued_for_destruction):
+			claim()
 		if top_breakable and not top_breakable.queued_for_destruction:
 			top_breakable.destroy()
 		elif not top_breakable and not queued_for_destruction:
@@ -166,6 +169,8 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 	var area: float = get_total_area() if not top_breakable else top_breakable.get_total_area()
 		
 	if area/max_size < destruction_threshold:
+		if (top_breakable and not top_breakable.queued_for_destruction) or (not top_breakable and not queued_for_destruction):
+			claim()
 		if top_breakable and not top_breakable.queued_for_destruction:
 			top_breakable.destroy()
 		elif not top_breakable and not queued_for_destruction:
@@ -173,6 +178,41 @@ func subtract_polgon(polygon: PackedVector2Array) -> void:
 
 	
 	time_since_melt = 0
+	
+func get_polygon_centroid(polygon: PackedVector2Array) -> Vector2:
+	var centroid := Vector2.ZERO
+	var signed_area := 0.0
+	var count := polygon.size()
+	
+	if count == 0:
+		return Vector2.ZERO
+	if count == 1:
+		return polygon[0]
+	if count == 2:
+		return (polygon[0] + polygon[1]) * 0.5
+
+	for i in range(count):
+		var v0 := polygon[i]
+		var v1 := polygon[(i + 1) % count]
+		var cross := v0.cross(v1)
+		signed_area += cross
+		centroid += (v0 + v1) * cross
+
+	if is_zero_approx(signed_area):
+		return polygon[0]
+
+	signed_area *= 0.5
+	centroid /= (6.0 * signed_area)
+	return centroid
+
+
+func claim() -> void:
+	var cash_emoter: CashEmoter = CASH_EMOTER_SCENE.instantiate()
+	add_child(cash_emoter)
+	cash_emoter.top_level = true
+	var polygon_center: Vector2 = get_polygon_centroid(polygon_collision.polygon)
+	cash_emoter.global_position = global_position + polygon_center + Vector2(0, -32)
+	cash_emoter.claim(total_value)
 
 
 func assign_polygon(polygon: PackedVector2Array) -> void:
