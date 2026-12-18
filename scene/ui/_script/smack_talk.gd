@@ -8,7 +8,8 @@ const lines : Dictionary[StringName, String] = {
 	"laptop": "they never bought me a nice laptop!",
 	"fern": "i hated watering that damn thing!",
 	"retirement sign": "$%*! you, ned!",
-	"hand wash sign": "i'll wash my hands in your tears!"
+	"hand wash sign": "i'll wash my hands in your tears!",
+	"white board": "measure this, quant nerds!"
 }
 
 var lines_said: Array[StringName]
@@ -26,6 +27,7 @@ func _on_door_area_entered(door: Door) -> void:
 		tween.kill()
 	modulate.a = 1
 	text = "RIGHT CLICK TO GO TO " + door.next_level.to_upper()
+	visible_characters = len(text)
 
 
 func _on_door_area_exited() -> void:
@@ -35,12 +37,14 @@ func _on_door_area_exited() -> void:
 
 func _on_object_destroyed(breakable: Breakable) -> void:
 	if breakable.breakable_name.to_lower() in lines and not breakable.breakable_name in lines_said:
+		visible_characters = 0
 		modulate.a = 1
 		text = lines[breakable.breakable_name.to_lower()].to_upper()
 		lines_said.append(breakable.breakable_name)
 		if tween:
 			tween.kill()
 		tween = get_tree().create_tween()
+		tween.tween_property(self, "visible_characters", len(text), len(text)*.05)
 		tween.tween_await(get_tree().create_timer(3).timeout)
 		tween.tween_property(self, "modulate:a", 0, 1)
 		tween.play()

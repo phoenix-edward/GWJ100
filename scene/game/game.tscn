@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://daa87rarmigdu" path="res://scene/ui/_script/smack_talk.gd" id="6_0tn4t"]
 [ext_resource type="AudioStream" uid="uid://bnhyjru53bahw" path="res://audio/song.mp3" id="25_xx4si"]
 
+[sub_resource type="FontVariation" id="FontVariation_v4hye"]
+
 [node name="Game" type="Node2D" unique_id=1798251291 node_paths=PackedStringArray("current_level")]
 script = ExtResource("1_l2vx3")
 current_level = NodePath("LevelViewportContainer/LevelViewport/Entry")
@@ -74,7 +76,7 @@ mouse_filter = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 80
+theme_override_constants/margin_bottom = 96
 
 [node name="DamageClaimer" type="RichTextLabel" parent="CanvasLayer/MarginContainer" unique_id=687780174]
 clip_contents = false
@@ -103,8 +105,13 @@ script = ExtResource("5_tr56l")
 [node name="SmackTalk" type="Label" parent="CanvasLayer/MarginContainer" unique_id=340233827]
 layout_mode = 2
 size_flags_vertical = 8
+theme_override_fonts/font = SubResource("FontVariation_v4hye")
 theme_override_font_sizes/font_size = 48
+text = "TESTION"
 horizontal_alignment = 1
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
 script = ExtResource("6_0tn4t")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2040768645]

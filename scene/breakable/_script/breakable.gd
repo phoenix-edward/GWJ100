@@ -272,10 +272,13 @@ func populate_collision_shape() -> void:
 					var point := Vector2(x,y) - Vector2(img.get_width()/2.0, img.get_height()/2.0)
 					#scale polygons slightly
 					point += sprite.position
-					point *= polygon_scale
 					collision_points.append(point)
-					
-	polygon_collision.polygon = Geometry2D.convex_hull(collision_points)
+	var final_points := PackedVector2Array()
+	for point: Vector2 in collision_points:
+		point += (get_polygon_centroid(collision_points) - point) * (1- polygon_scale)
+		final_points.append(point)
+	
+	polygon_collision.polygon = Geometry2D.convex_hull(final_points)
 	polygon_mask.polygon = polygon_collision.polygon
 
 
