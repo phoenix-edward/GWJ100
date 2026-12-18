@@ -100,7 +100,6 @@ drag_bottom_margin = 1.0
 current = true
 
 [node name="Breaker" type="RayCast2D" parent="." unique_id=654686125]
-target_position = Vector2(22.15, 0)
 collision_mask = 3
 script = ExtResource("2_rkmeh")
 

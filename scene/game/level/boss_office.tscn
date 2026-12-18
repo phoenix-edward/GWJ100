@@ -99,7 +99,7 @@ position = Vector2(-6, 0)
 shape = SubResource("RectangleShape2D_0nkex")
 
 [node name="Fern" parent="." unique_id=889230814 instance=ExtResource("8_6rtku")]
-position = Vector2(-205, 134)
+position = Vector2(-206, 113)
 
 [node name="Laptop" parent="." unique_id=149801188 instance=ExtResource("7_l3mwc")]
 position = Vector2(540, 11)

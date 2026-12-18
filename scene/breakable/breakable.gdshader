@@ -5,12 +5,30 @@ global uniform sampler2D breakable_texture : hint_default_transparent, filter_ne
 instance uniform vec4 mask_color;
 instance uniform float disintegration_pct = 0.0;
 
+varying vec4 v_modulate;
 varying float node_rotation;
 
 void vertex() {
-	// Extract the rotation angle in radians from the 2D transformation matrix
+	v_modulate = COLOR;
 	node_rotation = atan(MODEL_MATRIX[0][1], MODEL_MATRIX[0][0]);
 }
+
+float bayer4(vec2 p) {
+	ivec2 ip = ivec2(mod(floor(p), 4.0));
+	int i = ip.y * 4 + ip.x;
+	const float m[16] = float[16](
+		0.0/15.0,  8.0/15.0,  2.0/15.0, 10.0/15.0,
+		12.0/15.0, 4.0/15.0, 14.0/15.0,  6.0/15.0,
+		3.0/15.0, 11.0/15.0,  1.0/15.0,  9.0/15.0,
+		15.0/15.0, 7.0/15.0, 13.0/15.0,  5.0/15.0
+	);
+	return m[i];
+}
+
+float hash12(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
 
 vec2 rotate_vec2(vec2 v, float angle) {
 	float c = cos(angle);
@@ -50,7 +68,6 @@ void fragment() {
 	
 	if (distance(b_col.rg,mask_color.rg) < .01)
 	{
-		col.a = col.a - disintegration_pct;
 		
 		if (empty_adjacent)
 		{
@@ -58,7 +75,29 @@ void fragment() {
 			col.rgb = new_col.rgb;
 		}
 		
-		COLOR = col;
+		
+		float edge_width = 0.64;
+		float vertical_bias = 0.35;
+		
+		if (disintegration_pct >= 0.999) {
+			discard;
+		}
+		if (col.a < 0.05) {
+			discard;
+		}
+		if (disintegration_pct > 0.001) {
+			vec2 px = floor(UV / max(TEXTURE_PIXEL_SIZE, vec2(0.0001)));
+			float base_n = bayer4(px) * 0.55 + hash12(floor(px * 0.5)) * 0.45;
+			float v_grad = vertical_bias >= 0.0 ? (1.0 - UV.y) : UV.y;
+			float n = mix(base_n, v_grad, abs(vertical_bias) * 0.35);
+			float thr = disintegration_pct * (1.0 + edge_width);
+			if (n < thr - edge_width) {
+				discard;
+			}
+	}
+	col.rgb *= v_modulate.rgb;
+	col.a *= v_modulate.a;
+	COLOR = col;
 	}
 	else
 	{
