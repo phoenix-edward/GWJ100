@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5u7rhra3urfu" path="res://scene/title_screen/_script/title_screen.gd" id="1_i2feo"]
 [ext_resource type="Texture2D" uid="uid://dnslxaa321jtx" path="res://scene/title_screen/_sprite/interact.png" id="2_3ryo6"]
+[ext_resource type="Texture2D" uid="uid://c1p6i6s7en2u1" path="res://scene/title_screen/_sprite/card.png" id="2_c2qk0"]
 [ext_resource type="FontFile" uid="uid://bdl6sru0i1ian" path="res://scene/ui/_font/OldNewspaperTypes.ttf" id="2_mwr4a"]
 [ext_resource type="Texture2D" uid="uid://8rlqjld1tge2" path="res://scene/title_screen/_sprite/space.png" id="3_mqtkg"]
 [ext_resource type="Texture2D" uid="uid://brjctt24ta5xt" path="res://scene/title_screen/_sprite/left_button.png" id="4_vfnw8"]
@@ -11,6 +12,16 @@
 [ext_resource type="Texture2D" uid="uid://d2aw2aw7ekpc3" path="res://scene/player/_sprite/spiff_head.png" id="9_c2qk0"]
 [ext_resource type="Texture2D" uid="uid://codewx4ryfkii" path="res://scene/player/_sprite/spiff.png" id="10_3xe34"]
 [ext_resource type="AudioStream" uid="uid://dku732slvcuk6" path="res://audio/cinematic.mp3" id="11_mi1vp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c2qk0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xe34"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ajhfu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xxtsr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nicjk"]
 
 [sub_resource type="Animation" id="Animation_i2feo"]
 length = 0.001
@@ -219,6 +230,7 @@ bg_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
 script = ExtResource("1_i2feo")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1323738532]
+texture = ExtResource("2_c2qk0")
 centered = false
 
 [node name="Button" type="Button" parent="Background" unique_id=290038799]
@@ -227,15 +239,22 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 903.5
-offset_top = 635.5
-offset_right = 1042.5
-offset_bottom = 723.5
+offset_left = 566.0
+offset_top = -86.0
+offset_right = 756.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.8156863, 0.78431374, 0.7490196, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_mwr4a")
 theme_override_font_sizes/font_size = 64
-text = "Play"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c2qk0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3xe34")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ajhfu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_xxtsr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nicjk")
+text = "PLAY"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=62819299]
 libraries/ = SubResource("AnimationLibrary_7tpq5")
@@ -244,6 +263,7 @@ libraries/ = SubResource("AnimationLibrary_7tpq5")
 anchor_mode = 0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=337217076]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
