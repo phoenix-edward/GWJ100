@@ -6,13 +6,149 @@
 [ext_resource type="PackedScene" uid="uid://c0djspew72bmq" path="res://scene/game/level/conference_room.scn" id="2_cirq1"]
 [ext_resource type="Script" uid="uid://b4nc6ycebwrkl" path="res://scene/ui/_script/money_counter.gd" id="2_l2vx3"]
 [ext_resource type="PackedScene" uid="uid://7aynibgd5m1v" path="res://scene/game/level/entry.scn" id="2_tr56l"]
+[ext_resource type="Shader" uid="uid://jki1ny2667p1" path="res://scene/game/_material/vignette.gdshader" id="2_v4hye"]
 [ext_resource type="PackedScene" uid="uid://csrsxexslxwvb" path="res://scene/game/level/kitchen.scn" id="4_7d2hf"]
 [ext_resource type="Script" uid="uid://14xjcpoodv21" path="res://scene/ui/_script/damage_claimer.gd" id="4_82mss"]
 [ext_resource type="Script" uid="uid://dhqljpf8jk68i" path="res://scene/ui/_script/clock.gd" id="5_tr56l"]
 [ext_resource type="Script" uid="uid://daa87rarmigdu" path="res://scene/ui/_script/smack_talk.gd" id="6_0tn4t"]
+[ext_resource type="AudioStream" uid="uid://8sqhoc4acwph" path="res://audio/ping.ogg" id="11_o100e"]
+[ext_resource type="Texture2D" uid="uid://c13qnurnbnnsv" path="res://scene/breakable/_sprite/newspaper.png" id="12_2rwqa"]
+[ext_resource type="AudioStream" uid="uid://jueh8vpievx4" path="res://audio/pip.ogg" id="12_okn60"]
+[ext_resource type="FontFile" uid="uid://bdl6sru0i1ian" path="res://scene/ui/_font/OldNewspaperTypes.ttf" id="13_o100e"]
 [ext_resource type="AudioStream" uid="uid://bnhyjru53bahw" path="res://audio/song.mp3" id="25_xx4si"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yv2ml"]
+shader = ExtResource("2_v4hye")
+shader_parameter/vignette_color = Color(0.11764706, 0.09803922, 0.105882354, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/radius = 0.3370000160075
+shader_parameter/softness = 0.00999999977648
+shader_parameter/pulse_speed = 0.0
+shader_parameter/pulse_amount = 0.0
+shader_parameter/distortion = 0.008
+shader_parameter/desaturate = 0.0
+shader_parameter/chroma_offset = 2.0
+
+[sub_resource type="Animation" id="Animation_v4hye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../ColorRect:material:shader_parameter/intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../ColorRect:material:shader_parameter/radius")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.3370000160075]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../ColorRect:material:shader_parameter/distortion")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.008]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../ColorRect:material:shader_parameter/desaturate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_yv2ml"]
+resource_name = "vignette"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../ColorRect:material:shader_parameter/intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../ColorRect:material:shader_parameter/radius")
+tracks/1/interp = 5
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10, 12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.0, 0.4310000204725, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../ColorRect:material:shader_parameter/distortion")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10, 11.966666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.008, 0.00800000038, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../ColorRect:material:shader_parameter/desaturate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2rwqa"]
+_data = {
+&"RESET": SubResource("Animation_v4hye"),
+&"vignette": SubResource("Animation_yv2ml")
+}
+
 [sub_resource type="FontVariation" id="FontVariation_v4hye"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h4kcc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7psuj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yjvfu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ctbux"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iba54"]
 
 [node name="Game" type="Node2D" unique_id=1798251291 node_paths=PackedStringArray("current_level")]
 script = ExtResource("1_l2vx3")
@@ -63,6 +199,15 @@ render_target_update_mode = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1647849803]
 
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1244685511]
+material = SubResource("ShaderMaterial_yv2ml")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=950070522]
 custom_minimum_size = Vector2(1920, 1080)
 anchors_preset = 5
@@ -89,6 +234,7 @@ horizontal_alignment = 1
 script = ExtResource("4_82mss")
 
 [node name="MoneyCounter" type="Label" parent="CanvasLayer/MarginContainer" unique_id=1477671179]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -102,6 +248,15 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
 script = ExtResource("5_tr56l")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/Clock" unique_id=1930109565]
+libraries/ = SubResource("AnimationLibrary_2rwqa")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer/MarginContainer/Clock" unique_id=1129112796]
+stream = ExtResource("11_o100e")
+
+[node name="PipPlayer" type="AudioStreamPlayer" parent="CanvasLayer/MarginContainer/Clock" unique_id=1376558257]
+stream = ExtResource("12_okn60")
+
 [node name="SmackTalk" type="Label" parent="CanvasLayer/MarginContainer" unique_id=340233827]
 layout_mode = 2
 size_flags_vertical = 8
@@ -114,7 +269,125 @@ visible_characters_behavior = 1
 visible_ratio = 0.0
 script = ExtResource("6_0tn4t")
 
+[node name="EndScreen" type="TextureRect" parent="CanvasLayer" unique_id=1277818365]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("12_2rwqa")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/EndScreen" unique_id=757601555]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16875
+anchor_top = 0.18333334
+anchor_right = 0.6177083
+anchor_bottom = 0.27592593
+theme_override_colors/default_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
+theme_override_fonts/normal_font = ExtResource("13_o100e")
+theme_override_fonts/bold_font = ExtResource("13_o100e")
+theme_override_font_sizes/normal_font_size = 64
+text = "Las Galactica Free Press"
+metadata/_edit_use_anchors_ = true
+
+[node name="RankLabel" type="RichTextLabel" parent="CanvasLayer/EndScreen" unique_id=1451266037]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15989584
+anchor_top = 0.28796297
+anchor_right = 0.6177083
+anchor_bottom = 0.43611112
+theme_override_colors/default_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
+theme_override_fonts/normal_font = ExtResource("13_o100e")
+theme_override_fonts/bold_font = ExtResource("13_o100e")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "LOCAL [color=red]RANK[/color]
+CAUSES [color=red]AMOUNT[/color] DAMAGES"
+autowrap_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="RankLabel2" type="RichTextLabel" parent="CanvasLayer/EndScreen" unique_id=763180409]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.50104165
+anchor_top = 0.46388888
+anchor_right = 0.6401042
+anchor_bottom = 0.57962954
+theme_override_colors/default_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
+theme_override_fonts/normal_font = ExtResource("13_o100e")
+theme_override_fonts/bold_font = ExtResource("13_o100e")
+theme_override_font_sizes/normal_font_size = 46
+bbcode_enabled = true
+text = "\"I'D DO IT AGAIN\""
+fit_content = true
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="RankLabel3" type="RichTextLabel" parent="CanvasLayer/EndScreen" unique_id=773566539]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.041198444
+anchor_top = 1.0640008
+anchor_right = 0.17974015
+anchor_bottom = 4.272004
+offset_left = 893.899
+offset_top = -515.121
+offset_right = 893.8989
+offset_bottom = -515.1211
+theme_override_colors/default_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
+theme_override_fonts/normal_font = ExtResource("13_o100e")
+theme_override_fonts/bold_font = ExtResource("13_o100e")
+theme_override_font_sizes/normal_font_size = 24
+text = "LAS GALACTICA - Last night a deranged man was apprehended at the Smile Tech world headquarters. An employee of only several weeks, he was described by shocked coworkers inteviewed by the Free Press as \"Annoying\" and \"Kind of a dick\"."
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonContainer" type="VBoxContainer" parent="CanvasLayer/EndScreen" unique_id=988073888]
+visible = false
+layout_mode = 0
+offset_left = 1353.0
+offset_top = 506.0
+offset_right = 1837.0
+offset_bottom = 658.0
+theme_override_constants/separation = 32
+
+[node name="PlayAgainButton" type="Button" parent="CanvasLayer/EndScreen/ButtonContainer" unique_id=1268658087]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.78431374, 0.7490196, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_o100e")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h4kcc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7psuj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yjvfu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ctbux")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iba54")
+disabled = true
+text = "PLAY AGAIN"
+flat = true
+alignment = 0
+
+[node name="ReturnToTitleButton" type="Button" parent="CanvasLayer/EndScreen/ButtonContainer" unique_id=1410834851]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.78431374, 0.7490196, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("13_o100e")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h4kcc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7psuj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yjvfu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ctbux")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iba54")
+disabled = true
+text = "RETURN TO TITLE"
+flat = true
+alignment = 0
+
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2040768645]
 stream = ExtResource("25_xx4si")
 volume_db = -4.588
 autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/EndScreen/ButtonContainer/PlayAgainButton" to="CanvasLayer/MarginContainer/Clock" method="_on_play_again_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/EndScreen/ButtonContainer/ReturnToTitleButton" to="CanvasLayer/MarginContainer/Clock" method="_on_return_to_title_button_pressed"]

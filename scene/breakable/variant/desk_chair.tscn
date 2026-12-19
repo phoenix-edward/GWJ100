@@ -58,6 +58,7 @@ melt_scale = 0.869
 melt_speed = 0.375
 destruction_threshold = 0.361
 breakable_name = &"Desk Chair"
+total_value = 60
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=299675147]

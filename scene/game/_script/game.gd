@@ -11,6 +11,8 @@ var current_level: Level
 var current_player: Player
 
 func _ready() -> void:
+	GameState.current_cash = 0
+	$CanvasLayer/MarginContainer/Clock.game_completed.connect(_on_game_completed)
 	breakable_viewport.world_2d = level_viewport.world_2d
 	current_level.process_mode = Node.PROCESS_MODE_INHERIT
 	current_level.show()
@@ -25,6 +27,10 @@ func _ready() -> void:
 	breakable_viewport.get_camera_2d().global_position = level_viewport.get_camera_2d().global_position
 	level_viewport.get_camera_2d().drag_horizontal_offset = .001
 	breakable_viewport.get_camera_2d().drag_horizontal_offset = .001
+
+
+func _on_game_completed() -> void:
+	level_viewport.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _process(_delta: float) -> void:

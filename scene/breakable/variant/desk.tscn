@@ -58,7 +58,7 @@ melt_scale = 0.401
 melt_speed = 0.696
 destruction_threshold = 0.332
 breakable_name = &"desk"
-total_value = 50
+total_value = 100
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1128156173]

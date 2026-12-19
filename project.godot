@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GWJ100"
-run/main_scene="uid://co4vwason4dtf"
+run/main_scene="uid://b83pllr5y7eol"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

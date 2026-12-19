@@ -11,5 +11,6 @@ func claim(value: float) -> void:
 	else:
 		$Label.text = "$$$"
 		$Label.modulate = Color.GREEN
+	$Label.text = "$" + str(int(value))
 	
 	$AnimationPlayer.play("Claim")
