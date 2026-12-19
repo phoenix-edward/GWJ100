@@ -8,8 +8,11 @@ const lines : Dictionary[StringName, String] = {
 	"laptop": "they never bought me a nice laptop!",
 	"fern": "i hated watering that damn thing!",
 	"retirement sign": "$%*! you, ned!",
+	"vending machine": "they never had any rocket chips!",
 	"hand wash sign": "i'll wash my hands in your tears!",
-	"white board": "measure this, quant nerds!"
+	"white board": "measure this, quant nerds!",
+	"portrait": "not workplace appropriate!",
+	"bust": "i hate your stupid face!"
 }
 
 var lines_said: Array[StringName]

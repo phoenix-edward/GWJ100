@@ -99,7 +99,7 @@ position = Vector2(-6, 0)
 shape = SubResource("RectangleShape2D_0nkex")
 
 [node name="Fern" parent="." unique_id=889230814 instance=ExtResource("8_6rtku")]
-position = Vector2(-206, 113)
+position = Vector2(-208, 106)
 
 [node name="Laptop" parent="." unique_id=149801188 instance=ExtResource("7_l3mwc")]
 position = Vector2(540, 11)
@@ -114,7 +114,7 @@ position = Vector2(858, 134)
 position = Vector2(525, 137)
 
 [node name="Safe" parent="." unique_id=1167025082 instance=ExtResource("12_l3mwc")]
-position = Vector2(237, 137)
+position = Vector2(237, 135)
 
 [node name="Bust" type="RigidBody2D" parent="." unique_id=1384291743]
 visibility_layer = 3
@@ -156,7 +156,7 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=210589125]
-position = Vector2(-28.5, 259)
+position = Vector2(140, 259)
 shape = SubResource("WorldBoundaryShape2D_ex5yn")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1950700214]

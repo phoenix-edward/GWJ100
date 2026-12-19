@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://b83pllr5y7eol"]
 
 [ext_resource type="Script" uid="uid://5u7rhra3urfu" path="res://scene/title_screen/_script/title_screen.gd" id="1_i2feo"]
+[ext_resource type="Texture2D" uid="uid://dnslxaa321jtx" path="res://scene/title_screen/_sprite/interact.png" id="2_3ryo6"]
+[ext_resource type="FontFile" uid="uid://bdl6sru0i1ian" path="res://scene/ui/_font/OldNewspaperTypes.ttf" id="2_mwr4a"]
+[ext_resource type="Texture2D" uid="uid://8rlqjld1tge2" path="res://scene/title_screen/_sprite/space.png" id="3_mqtkg"]
+[ext_resource type="Texture2D" uid="uid://brjctt24ta5xt" path="res://scene/title_screen/_sprite/left_button.png" id="4_vfnw8"]
+[ext_resource type="Texture2D" uid="uid://r53nojbphg1i" path="res://scene/title_screen/_sprite/right_button.png" id="5_navjn"]
+[ext_resource type="Texture2D" uid="uid://cxnavuglmgjpt" path="res://scene/title_screen/_sprite/fire.png" id="6_ntern"]
+[ext_resource type="Texture2D" uid="uid://ciqvqdxwarc4g" path="res://scene/player/_sprite/spiff_arm.png" id="8_mi1vp"]
+[ext_resource type="Texture2D" uid="uid://d2aw2aw7ekpc3" path="res://scene/player/_sprite/spiff_head.png" id="9_c2qk0"]
+[ext_resource type="Texture2D" uid="uid://codewx4ryfkii" path="res://scene/player/_sprite/spiff.png" id="10_3xe34"]
+[ext_resource type="AudioStream" uid="uid://dku732slvcuk6" path="res://audio/cinematic.mp3" id="11_mi1vp"]
 
 [sub_resource type="Animation" id="Animation_i2feo"]
 length = 0.001
@@ -30,40 +40,432 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(3.0878935, 3.0878935, 3.0878935, 1), Color(3.0882194, 3.0882194, 3.0882194, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c2qk0"]
+resource_name = "transition_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333336, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7tpq5"]
 _data = {
 &"RESET": SubResource("Animation_i2feo"),
-&"transition": SubResource("Animation_3ryo6")
+&"transition": SubResource("Animation_3ryo6"),
+&"transition_in": SubResource("Animation_c2qk0")
 }
+
+[sub_resource type="Animation" id="Animation_jmxq6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mi1vp"]
+resource_name = "fire_demo"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Breaker:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.726057]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Node2D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.726057]
+}
+
+[sub_resource type="Animation" id="Animation_ex5yn"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t0yg3"]
+resource_name = "jump"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_mwr4a"]
+resource_name = "jump_demo"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.10000001, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 259), Vector2(0, 259), Vector2(0, 210.175)]
+}
+
+[sub_resource type="Animation" id="Animation_sdk4j"]
+resource_name = "move"
+length = 0.6000100089408457
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ajhfu"]
+_data = {
+&"RESET": SubResource("Animation_jmxq6"),
+&"fire_demo": SubResource("Animation_mi1vp"),
+&"idle": SubResource("Animation_ex5yn"),
+&"jump": SubResource("Animation_t0yg3"),
+&"jump_demo": SubResource("Animation_mwr4a"),
+&"move": SubResource("Animation_sdk4j")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwr4a"]
+bg_color = Color(0.12156863, 0.09411765, 0.10980392, 1)
 
 [node name="TitleScreen" type="Node2D" unique_id=2134561033]
 script = ExtResource("1_i2feo")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1323738532]
+[node name="Background" type="Sprite2D" parent="." unique_id=1323738532]
+centered = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=62819299]
-libraries/ = SubResource("AnimationLibrary_7tpq5")
-
-[node name="Button" type="Button" parent="." unique_id=290038799]
+[node name="Button" type="Button" parent="Background" unique_id=290038799]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.5
-offset_top = -15.5
-offset_right = 20.5
-offset_bottom = 15.5
+offset_left = 903.5
+offset_top = 635.5
+offset_right = 1042.5
+offset_bottom = 723.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 64
 text = "Play"
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=62819299]
+libraries/ = SubResource("AnimationLibrary_7tpq5")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1489695503]
+anchor_mode = 0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=337217076]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12156863, 0.09411765, 0.10980392, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect" unique_id=1227774355]
+position = Vector2(1441, 840)
+texture = ExtResource("2_3ryo6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ColorRect" unique_id=890653776]
+position = Vector2(819, 556)
+texture = ExtResource("3_mqtkg")
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect" unique_id=77713150]
+position = Vector2(741, 268)
+texture = ExtResource("4_vfnw8")
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect" unique_id=2080797617]
+position = Vector2(887, 268)
+texture = ExtResource("5_navjn")
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect" unique_id=1982758956]
+position = Vector2(819, 840)
+texture = ExtResource("6_ntern")
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=2034684343]
+layout_mode = 0
+offset_left = 459.0
+offset_top = 237.0
+offset_right = 596.0
+offset_bottom = 309.0
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 52
+text = "Move"
+
+[node name="Label5" type="Label" parent="ColorRect" unique_id=2081471099]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 245.0
+offset_top = 69.0
+offset_right = 1747.0
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 64
+text = "Do As Much Property Damage As Possible in 2:30"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect" unique_id=1604627875]
+layout_mode = 0
+offset_left = 459.0
+offset_top = 522.0
+offset_right = 596.0
+offset_bottom = 594.0
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 52
+text = "Jump"
+
+[node name="Label3" type="Label" parent="ColorRect" unique_id=103136393]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 799.0
+offset_right = 698.0
+offset_bottom = 871.0
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 52
+text = "Fire Laser"
+
+[node name="Label4" type="Label" parent="ColorRect" unique_id=2123716119]
+layout_mode = 0
+offset_left = 1078.0
+offset_top = 799.0
+offset_right = 1351.0
+offset_bottom = 871.0
+theme_override_fonts/font = ExtResource("2_mwr4a")
+theme_override_font_sizes/font_size = 52
+text = "Enter Door"
+
+[node name="Spiff" type="Node2D" parent="ColorRect" unique_id=366287960]
+
+[node name="Breaker" type="RayCast2D" parent="ColorRect/Spiff" unique_id=417799148]
+position = Vector2(280, 282)
+collision_mask = 3
+
+[node name="ArmSprite" type="Sprite2D" parent="ColorRect/Spiff/Breaker" unique_id=487003552]
+texture = ExtResource("8_mi1vp")
+
+[node name="BreakerLine" type="Line2D" parent="ColorRect/Spiff/Breaker" unique_id=226198363]
+visible = false
+points = PackedVector2Array(0, 0, 100, 0)
+width = 30.0
+default_color = Color(1, 0, 0, 0.5176471)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff/Breaker" unique_id=1972804652]
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff" unique_id=1504484658]
+position = Vector2(283, 242)
+
+[node name="Head" type="Sprite2D" parent="ColorRect/Spiff/Node2D" unique_id=901556072]
+position = Vector2(1, 33)
+texture = ExtResource("9_c2qk0")
+
+[node name="Icon" type="Sprite2D" parent="ColorRect/Spiff" unique_id=1850127191]
+position = Vector2(284, 272)
+texture = ExtResource("10_3xe34")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect/Spiff" unique_id=1446561344]
+libraries/ = SubResource("AnimationLibrary_ajhfu")
+autoplay = &"move"
+
+[node name="Spiff2" type="Node2D" parent="ColorRect" unique_id=1521615653]
+position = Vector2(0, 251.71016)
+
+[node name="Breaker" type="RayCast2D" parent="ColorRect/Spiff2" unique_id=645870128]
+position = Vector2(280, 282)
+collision_mask = 3
+
+[node name="ArmSprite" type="Sprite2D" parent="ColorRect/Spiff2/Breaker" unique_id=629817693]
+texture = ExtResource("8_mi1vp")
+
+[node name="BreakerLine" type="Line2D" parent="ColorRect/Spiff2/Breaker" unique_id=1813951238]
+visible = false
+points = PackedVector2Array(0, 0, 100, 0)
+width = 30.0
+default_color = Color(1, 0, 0, 0.5176471)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff2/Breaker" unique_id=357982538]
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff2" unique_id=1874835150]
+position = Vector2(283, 242)
+
+[node name="Head" type="Sprite2D" parent="ColorRect/Spiff2/Node2D" unique_id=1073097213]
+position = Vector2(1, 33)
+texture = ExtResource("9_c2qk0")
+
+[node name="Icon" type="Sprite2D" parent="ColorRect/Spiff2" unique_id=801328468]
+position = Vector2(284, 272)
+texture = ExtResource("10_3xe34")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect/Spiff2" unique_id=1367612082]
+libraries/ = SubResource("AnimationLibrary_ajhfu")
+autoplay = &"jump_demo"
+
+[node name="Spiff3" type="Node2D" parent="ColorRect" unique_id=1644126315]
+position = Vector2(-7, 534)
+
+[node name="Breaker" type="RayCast2D" parent="ColorRect/Spiff3" unique_id=672340523]
+position = Vector2(280, 282)
+collision_mask = 3
+
+[node name="ArmSprite" type="Sprite2D" parent="ColorRect/Spiff3/Breaker" unique_id=2105255171]
+texture = ExtResource("8_mi1vp")
+
+[node name="BreakerLine" type="Line2D" parent="ColorRect/Spiff3/Breaker" unique_id=941729546]
+position = Vector2(104, 0)
+points = PackedVector2Array(0, 0, 52, 0)
+width = 30.0
+default_color = Color(1, 0, 0, 0.5176471)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff3/Breaker" unique_id=1098370239]
+
+[node name="Node2D" type="Node2D" parent="ColorRect/Spiff3" unique_id=120724557]
+position = Vector2(283, 242)
+
+[node name="Head" type="Sprite2D" parent="ColorRect/Spiff3/Node2D" unique_id=1436573252]
+position = Vector2(1, 33)
+texture = ExtResource("9_c2qk0")
+
+[node name="Icon" type="Sprite2D" parent="ColorRect/Spiff3" unique_id=2005032533]
+position = Vector2(284, 272)
+texture = ExtResource("10_3xe34")
+hframes = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect/Spiff3" unique_id=2110838353]
+libraries/ = SubResource("AnimationLibrary_ajhfu")
+autoplay = &"fire_demo"
+
+[node name="Intro" type="PanelContainer" parent="." unique_id=780593953]
+visible = false
+custom_minimum_size = Vector2(1920, 1080)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwr4a")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Intro" unique_id=1890577141]
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 20
+theme_override_fonts/normal_font = ExtResource("2_mwr4a")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "
+“Let the ruling classes tremble at a Communistic revolution. 
+The proletarians have nothing to lose but their chains. They have a world to win.
+
+Workingmen of all countries unite!”
+― Karl Marx, The Communist Manifesto "
+fit_content = true
+autowrap_mode = 0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=476095990]
 color = Color(3.0878935, 3.0878935, 3.0878935, 1)
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1229740340]
+stream = ExtResource("11_mi1vp")
+volume_db = -6.391
+
+[connection signal="pressed" from="Background/Button" to="." method="_on_button_pressed"]

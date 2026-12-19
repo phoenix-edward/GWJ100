@@ -57,7 +57,7 @@ polygon_scale = 1.0
 melt_scale = 0.65
 melt_speed = 0.696
 breakable_name = &"laptop"
-total_value = 200
+total_value = 250
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1726728810]

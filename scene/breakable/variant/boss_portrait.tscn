@@ -57,7 +57,7 @@ melt_scale = 0.87
 melt_speed = 0.14300000000000002
 breakable_name = &"portrait"
 floating = true
-total_value = 500
+total_value = 300
 metadata/_custom_type_script = "uid://dotau5n7sbphl"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1393021384]
